@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استوديو التعابير النمطية ببايثون | Python Regex Studio — المبرمج مرتضى</title>
+<meta name="description" content="اختبر التعابير النمطية Python regex فعلياً: شرح الرموز، استخراج وتصدير، استبدال، مكتبة أنماط، توليد كود بايثون واختبارات وحدة. Real Python regex testing, explanation, extraction, substitution, pattern library and code generation.">
+<style>
+:root{--bg:#070b16;--bg2:#0d1426;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--line:rgba(255,255,255,.13);--tx:#eef2ff;--mut:#9fb0d0;--acc:#38bdf8;--acc2:#a78bfa;--grn:#34d399;--amb:#fbbf24;--red:#fb7185;--py:#ffd43b;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -5%,rgba(56,189,248,.22),transparent 60%),radial-gradient(800px 480px at 5% 0%,rgba(167,139,250,.2),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--tx);min-height:100vh}
+a{color:var(--acc)}button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 14px 110px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 4px 8px}
+.brand{display:flex;gap:14px;align-items:center;min-width:0}
+.logo{width:58px;height:58px;flex:0 0 auto;filter:drop-shadow(0 8px 22px rgba(56,189,248,.35));animation:floaty 4.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+h1{font-size:clamp(21px,4.4vw,34px);margin:0;line-height:1.25;background:linear-gradient(90deg,#fff,var(--acc),var(--py));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:4px 0 0;font-size:14px;line-height:1.7}
+.credit{font-weight:700;color:var(--py)}
+.topbtns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;transition:transform .18s,background .18s,border-color .18s}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc)}
+.btn.primary{background:linear-gradient(135deg,#0284c7,#7c3aed);border:none;color:#fff;box-shadow:0 8px 24px rgba(56,189,248,.35)}
+.btn.small{padding:8px 14px;font-size:13px;min-height:40px}
+.btn.on{background:linear-gradient(135deg,#0284c7,#7c3aed);color:#fff;border-color:transparent}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.dash{padding:16px;margin:14px 0;position:relative;overflow:hidden}
+.dash:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(56,189,248,.09) 50%,transparent 70%);background-size:220% 100%;animation:shine 7s linear infinite;pointer-events:none}
+@keyframes shine{to{background-position:-220% 0}}
+.dash h2,.panel h2{margin:0 0 12px;font-size:19px;display:flex;gap:9px;align-items:center}
+.ic{width:24px;height:24px;flex:0 0 auto}
+.ic .spin{transform-origin:center;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ic .pulse{transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;position:relative}
+.kpi{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:13px;transition:transform .2s,border-color .2s}
+.kpi:hover{transform:translateY(-3px);border-color:var(--acc)}
+.kpi .v{font-size:29px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--mut);font-size:13px;margin-top:3px;line-height:1.55}
+.bar{height:9px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--grn));transition:width .7s cubic-bezier(.2,.9,.25,1)}
+.bar.warn i{background:linear-gradient(90deg,var(--amb),var(--red))}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:11px;position:relative}
+@media(max-width:760px){.charts{grid-template-columns:1fr}}
+.chart{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:13px}
+.chart h3{margin:0 0 10px;font-size:14px;color:var(--mut);font-weight:700}
+.hist{display:flex;align-items:flex-end;gap:5px;height:92px}
+.hist .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.hist .fill{width:100%;min-height:3px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--py),#f59e0b);transition:height .6s cubic-bezier(.2,.9,.25,1)}
+.hist .n{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.lines{display:flex;flex-direction:column;gap:5px;max-height:118px;overflow:auto}
+.lrow{display:grid;grid-template-columns:52px 1fr 34px;gap:8px;align-items:center;font-size:12px;color:var(--mut)}
+.lrow .bar{margin:0}
+.log{margin-top:11px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;padding:10px 13px;font-size:13px;color:var(--mut);max-height:104px;overflow:auto;position:relative}
+.log div{padding:2px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}
+.tab{min-height:44px;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:10px 17px;font-weight:700;font-size:14px;transition:all .2s}
+.tab:hover{transform:translateY(-2px)}
+.tab.on{background:linear-gradient(135deg,#0284c7,#7c3aed);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(124,58,237,.4)}
+.panel{display:none;padding:17px;animation:rise .45s cubic-bezier(.2,.9,.25,1)}
+.panel.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+label.fl{display:block;font-size:13px;color:var(--mut);font-weight:700;margin:12px 0 6px}
+textarea,input[type=text]{font-size:16px;width:100%;background:rgba(0,0,0,.36);border:1px solid var(--line);border-radius:13px;color:var(--tx);padding:12px 14px;line-height:1.75;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea:focus,input[type=text]:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(56,189,248,.22)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+textarea.mono{font-size:16px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.flags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.flag{min-height:40px;display:inline-flex;gap:7px;align-items:center;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;transition:all .18s;user-select:none}
+.flag:hover{border-color:var(--acc);transform:translateY(-1px)}
+.flag input{accent-color:var(--acc);width:16px;height:16px}
+.flag b{color:var(--py);font-family:ui-monospace,monospace}
+.hl{background:rgba(0,0,0,.36);border:1px solid var(--line);border-radius:13px;padding:13px 15px;white-space:pre-wrap;word-break:break-word;line-height:2;font-size:15px;max-height:340px;overflow:auto}
+.hl mark{display:inline-block;background:linear-gradient(180deg,rgba(255,212,59,.85),rgba(245,158,11,.85));color:#1a1200;border-radius:5px;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;animation:pop .35s ease}
+.hl mark.alt{background:linear-gradient(180deg,rgba(56,189,248,.85),rgba(124,58,237,.85));color:#fff}
+@keyframes pop{from{transform:scale(.92);opacity:.4}to{transform:scale(1);opacity:1}}
+.err{background:rgba(251,113,133,.13);border:1px solid rgba(251,113,133,.5);color:#fecdd3;border-radius:13px;padding:12px 15px;margin-top:12px;line-height:1.8;font-size:14px}
+.warnbox{background:rgba(251,191,36,.11);border:1px solid rgba(251,191,36,.45);color:#fde68a;border-radius:13px;padding:12px 15px;margin-top:12px;line-height:1.9;font-size:14px}
+.okbox{background:rgba(52,211,153,.11);border:1px solid rgba(52,211,153,.45);color:#a7f3d0;border-radius:13px;padding:12px 15px;margin-top:12px;line-height:1.9;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid rgba(255,255,255,.09);padding:8px 9px;text-align:start;vertical-align:top;word-break:break-word}
+th{color:var(--mut);font-size:12.5px}
+.tblwrap{overflow:auto;max-height:430px;border:1px solid var(--line);border-radius:13px;background:rgba(0,0,0,.25);margin-top:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.tok{display:flex;gap:10px;padding:8px 10px;border-bottom:1px dashed rgba(255,255,255,.08);align-items:flex-start;animation:rise .4s ease both}
+.tok code{background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.4);color:#bae6fd;border-radius:7px;padding:2px 8px;font-family:ui-monospace,monospace;direction:ltr;flex:0 0 auto;max-width:46%;word-break:break-all}
+.tok span{color:var(--mut);font-size:13.5px;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr));gap:12px}
+.pcard{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:15px;padding:14px;transition:transform .2s,border-color .2s}
+.pcard:hover{transform:translateY(-4px);border-color:var(--py)}
+.pcard h3{margin:0 0 6px;font-size:15.5px}
+.pcard p{color:var(--mut);font-size:13px;line-height:1.75;margin:0 0 9px}
+.pcard code{display:block;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:8px 10px;font-size:12px;direction:ltr;text-align:left;word-break:break-all;color:#fde68a;margin-bottom:10px}
+pre.code{background:#05080f;border:1px solid var(--line);border-radius:13px;padding:15px;overflow:auto;direction:ltr;text-align:left;font-size:13.5px;line-height:1.75;color:#dbeafe;max-height:480px}
+.mut{color:var(--mut);font-size:13.5px;line-height:1.85}
+.pill{display:inline-block;border-radius:999px;padding:2px 11px;font-size:12px;font-weight:800}
+.pill.ok{background:rgba(52,211,153,.2);color:#6ee7b7}.pill.bad{background:rgba(251,113,133,.2);color:#fda4af}.pill.mid{background:rgba(251,191,36,.2);color:#fcd34d}
+footer{color:var(--mut);text-align:center;padding:26px 10px 6px;font-size:13.5px;line-height:2}
+/* Sabouna */
+#sabBtn{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline-end:20px;width:66px;height:66px;border-radius:50%;border:none;background:radial-gradient(circle at 32% 28%,#ff8a8a,#e11d2e 55%,#8f0f1d);box-shadow:0 14px 34px rgba(225,29,46,.5),inset 0 -8px 16px rgba(0,0,0,.35);z-index:60;transition:transform .2s}
+#sabBtn:hover{transform:scale(1.08) rotate(-3deg)}
+#sabBtn .eye{position:absolute;top:24px;width:15px;height:19px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .pupil{position:absolute;width:8px;height:8px;border-radius:50%;background:#141414;left:3.5px;top:5px;transition:transform .08s linear}
+#sabPanel{position:fixed;bottom:calc(98px + env(safe-area-inset-bottom));inset-inline-end:16px;width:min(392px,calc(100vw - 32px));max-height:min(640px,calc(100dvh - 130px));display:flex;flex-direction:column;z-index:61;background:rgba(13,20,38,.97);border:1px solid rgba(251,113,133,.45);border-radius:20px;box-shadow:0 26px 60px rgba(0,0,0,.6);overflow:hidden;opacity:0;transform:translateY(18px) scale(.96);pointer-events:none;transition:all .32s cubic-bezier(.2,.9,.25,1.2)}
+#sabPanel.open{opacity:1;transform:none;pointer-events:auto}
+#sabPanel .hd{display:flex;align-items:center;gap:10px;padding:13px 16px;background:linear-gradient(135deg,rgba(225,29,46,.35),rgba(124,58,237,.3));font-weight:800}
+#sabMsgs{flex:1;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:9px;min-height:180px}
+.msg{max-width:88%;padding:10px 13px;border-radius:15px;line-height:1.85;font-size:14px;white-space:pre-wrap;word-break:break-word;animation:rise .3s ease}
+.msg.bot{background:rgba(255,255,255,.08);border:1px solid var(--line);align-self:flex-start;border-bottom-start-radius:4px}
+.msg.me{background:linear-gradient(135deg,#be123c,#7c3aed);color:#fff;align-self:flex-end;border-bottom-end-radius:4px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 13px 10px}
+.chip{min-height:38px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:6px 12px;font-size:12.5px;transition:all .18s}
+.chip:hover{border-color:var(--red);transform:translateY(-1px)}
+#sabForm{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}
+#sabInput{font-size:16px;flex:1;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:999px;color:var(--tx);padding:10px 15px;outline:none}#sabInput:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(251,113,133,.25)}button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin:0 2px;animation:tb 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tb{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><circle cx="42" cy="42" r="30" fill="none" stroke="url(#lg)" stroke-width="9"/><line x1="64" y1="64" x2="90" y2="90" stroke="#ffd43b" stroke-width="11" stroke-linecap="round"/><text x="42" y="55" text-anchor="middle" font-size="30" font-weight="bold" fill="#ffd43b" font-family="monospace">.*</text></svg>
+    <div>
+      <h1 data-i18n="title">استوديو التعابير النمطية ببايثون</h1>
+      <p class="sub"><span data-i18n="subtitle">اختبر نمط Python regex فعلياً على نصّك: شرح كل رمز، استخراج وتصدير، استبدال، مكتبة أنماط جاهزة، توليد كود بايثون واختبارات وحدة — كل الحسابات حقيقية من نمطك ونصّك.</span><br><span class="credit" data-i18n="credit">المبرمج مرتضى · Programmer Mortada</span></p>
+    </div>
+  </div>
+  <div class="topbtns">
+    <button class="btn" id="langBtn">English</button>
+    <a class="btn" href="https://github.com/Murtaza-omr/python-regex-studio" target="_blank" rel="noopener" style="text-decoration:none">GitHub</a>
+  </div>
+</header>
+
+<section class="glass dash" aria-label="dashboard">
+  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><g class="spin"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></g></svg><span data-i18n="dashTitle">لوحة التحكم الحية</span></h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v" id="kMatches">0</div><div class="l" data-i18n="kMatches">تطابق حقيقي في نصّك</div></div>
+    <div class="kpi"><div class="v" id="kCoverage">0%</div><div class="l" data-i18n="kCoverage">تغطية النص بالتطابقات</div><div class="bar"><i id="kCoverageBar"></i></div></div>
+    <div class="kpi"><div class="v" id="kGroups">0</div><div class="l" data-i18n="kGroups">مجموعات التقاط في النمط</div></div>
+    <div class="kpi"><div class="v" id="kAvg">0</div><div class="l" data-i18n="kAvg">متوسط طول التطابق (حرف)</div></div>
+    <div class="kpi"><div class="v" id="kTime">—</div><div class="l" data-i18n="kTime">زمن المطابقة المقاس فعلياً</div></div>
+    <div class="kpi"><div class="v" id="kRisk">0</div><div class="l" data-i18n="kRisk">درجة خطر التراجع الكارثي (إرشادية)</div><div class="bar warn"><i id="kRiskBar"></i></div></div>
+  </div>
+  <div class="charts">
+    <div class="chart"><h3 data-i18n="chHist">توزيع أطوال التطابقات</h3><div class="hist" id="hist"></div></div>
+    <div class="chart"><h3 data-i18n="chLines">كثافة التطابق لكل سطر</h3><div class="lines" id="lineChart"></div></div>
+  </div>
+  <div class="log" id="eventLog" aria-live="polite"></div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button class="tab on" data-tab="tester" data-i18n="tabTester">🔎 المختبر</button>
+  <button class="tab" data-tab="extract" data-i18n="tabExtract">📤 الاستخراج والتصدير</button>
+  <button class="tab" data-tab="replace" data-i18n="tabReplace">🔁 الاستبدال</button>
+  <button class="tab" data-tab="library" data-i18n="tabLibrary">📚 مكتبة الأنماط</button>
+  <button class="tab" data-tab="code" data-i18n="tabCode">🐍 كود بايثون</button>
+  <button class="tab" data-tab="tests" data-i18n="tabTests">✅ اختبارات الوحدة</button>
+  <button class="tab" data-tab="learn" data-i18n="tabLearn">🎓 الدليل السريع</button>
+</nav>
+
+<section class="glass panel on" id="panel-tester">
+  <h2 data-i18n="testerH">🔎 مختبر النمط</h2>
+  <p class="mut" data-i18n="testerNote">اكتب نمط بايثون (يدعم (?P&lt;name&gt;...) و(?P=name) و\A و\Z ووضع x المطوّل — تُحوَّل بأمان لمحرك المتصفح مع تنبيهات صريحة عند أي اختلاف). المطابقة تحدث فوراً أثناء الكتابة.</p>
+  <label class="fl" data-i18n="patternL">النمط (Python regex)</label>
+  <input type="text" id="pattern" class="mono" spellcheck="false" value="(?P<user>[\w.+-]+)@(?P<domain>(?:[\w-]+\.)+[a-z]{2,})">
+  <div class="flags" id="flags">
+    <label class="flag"><input type="checkbox" value="i"><b>i</b><span data-i18n="fI">تجاهل حالة الأحرف</span></label>
+    <label class="flag"><input type="checkbox" value="m"><b>m</b><span data-i18n="fM">متعدد الأسطر ^ $</span></label>
+    <label class="flag"><input type="checkbox" value="s"><b>s</b><span data-i18n="fS">النقطة تشمل السطر الجديد</span></label>
+    <label class="flag"><input type="checkbox" value="x"><b>x</b><span data-i18n="fX">مطوّل (مسافات وتعليقات)</span></label>
+    <label class="flag"><input type="checkbox" value="u" checked><b>u</b><span data-i18n="fU">يونيكود (افتراضي ببايثون)</span></label>
+  </div>
+  <label class="fl" data-i18n="textL">نص الاختبار (بياناتك الحقيقية — تبقى على جهازك)</label>
+  <textarea id="testText" rows="7" spellcheck="false" dir="auto"></textarea>
+  <div class="row" style="margin-top:10px">
+    <button class="btn small" data-sample="emails" data-i18n="sEmails">مثال: رسائل بريد</button>
+    <button class="btn small" data-sample="logs" data-i18n="sLogs">مثال: سجل خادم</button>
+    <button class="btn small" data-sample="phones" data-i18n="sPhones">مثال: أرقام عراقية</button>
+    <button class="btn small" id="benchBtn" data-i18n="bench">⏱ قياس الأداء ×50</button>
+    <label class="btn small" style="display:inline-block"><span data-i18n="upload">📂 رفع ملف نصي</span><input type="file" id="fileIn" accept=".txt,.log,.csv,.md,.json" hidden></label>
+  </div>
+  <div id="patternErr"></div>
+  <div id="patternWarn"></div>
+  <label class="fl" data-i18n="highlightL">التطابقات مظللة داخل النص</label>
+  <div class="hl" id="highlight" dir="auto"></div>
+  <div class="grid2">
+    <div>
+      <label class="fl" data-i18n="explainL">شرح النمط رمزاً رمزاً</label>
+      <div class="tblwrap" style="margin-top:0"><div id="explain"></div></div>
+    </div>
+    <div>
+      <label class="fl" data-i18n="matchTableL">جدول التطابقات والمجموعات</label>
+      <div class="tblwrap" style="margin-top:0"><table id="matchTable"></table></div><div class="mut" id="matchNote"></div>
+    </div>
+  </div>
+</section>
+
+<section class="glass panel" id="panel-extract">
+  <h2 data-i18n="extractH">📤 استخراج التطابقات وتصديرها</h2>
+  <p class="mut" data-i18n="extractNote">كل تطابق ومجموعاته من نصّك الحالي، جاهز للتنزيل كـCSV أو JSON أو نص — مفيد لتنظيف السجلات والبيانات قبل إدخالها بايثون.</p>
+  <div class="row">
+    <button class="btn primary" id="dlCsv">⬇ CSV</button>
+    <button class="btn primary" id="dlJson">⬇ JSON</button>
+    <button class="btn primary" id="dlTxt">⬇ TXT</button>
+    <button class="btn" id="copyMatches" data-i18n="copy">📋 نسخ التطابقات</button>
+  </div>
+  <div class="tblwrap"><table id="extractTable"></table></div><div class="mut" id="extractNote2"></div>
+</section>
+
+<section class="glass panel" id="panel-replace">
+  <h2 data-i18n="replaceH">🔁 الاستبدال (re.sub)</h2>
+  <p class="mut" data-i18n="replaceNote">استخدم صيغة بايثون في الاستبدال: \1 للمجموعة الأولى و\g&lt;name&gt; للمجموعة المسماة. النتيجة وعدد الاستبدالات محسوبان فعلياً.</p>
+  <label class="fl" data-i18n="replL">نص الاستبدال</label>
+  <input type="text" id="replacement" class="mono" spellcheck="false" value="\g<user> [at] \g<domain>">
+  <div id="replaceOut" style="margin-top:12px"></div>
+  <label class="fl" data-i18n="replResultL">النص بعد الاستبدال</label>
+  <div class="hl" id="replaceResult" dir="auto"></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="copyReplace" data-i18n="copyResult">📋 نسخ النتيجة</button><button class="btn" id="dlReplace" data-i18n="dlResult">⬇ تنزيل النتيجة</button></div>
+</section>
+
+<section class="glass panel" id="panel-library">
+  <h2 data-i18n="libraryH">📚 مكتبة أنماط جاهزة ومُختبَرة</h2>
+  <p class="mut" data-i18n="libraryNote">اضغط «استخدام» فينتقل النمط للمختبر، أو اختبر قيمة واحدة فوراً بمطابقة كاملة fullmatch كما في بايثون.</p>
+  <div class="cards" id="libCards"></div>
+</section>
+
+<section class="glass panel" id="panel-code">
+  <h2 data-i18n="codeH">🐍 كود بايثون جاهز من نمطك</h2>
+  <p class="mut" data-i18n="codeNote">كود حقيقي بمكتبة re القياسية فقط، بنفس النمط والأعلام التي اخترتها. شغّله كما هو أو نزّل سكربت regex_lab.py الكامل من المستودع.</p>
+  <div class="row">
+    <button class="btn primary" id="copyCode" data-i18n="copyCode">📋 نسخ الكود</button>
+    <button class="btn" id="dlCode" data-i18n="dlCode">⬇ تنزيل regex_snippet.py</button>
+    <a class="btn" style="text-decoration:none" href="https://github.com/Murtaza-omr/python-regex-studio/blob/main/regex_lab.py" target="_blank" rel="noopener">regex_lab.py CLI</a>
+  </div>
+  <pre class="code" id="pyCode"></pre>
+  <div id="flavorNotes"></div>
+</section>
+
+<section class="glass panel" id="panel-tests">
+  <h2 data-i18n="testsH">✅ اختبارات وحدة لنمطك</h2>
+  <p class="mut" data-i18n="testsNote">حالات «يجب أن يطابق / يجب ألا يطابق» تُفحص فعلياً بمطابقة كاملة fullmatch. أضف حالاتك واحفظها على جهازك، ثم نزّلها كملف pytest جاهز.</p>
+  <div class="row">
+    <input type="text" id="caseInput" dir="auto" style="flex:2;min-width:200px" data-i18n-ph="casePh" placeholder="قيمة للاختبار…">
+    <button class="btn" id="addShould" data-i18n="addShould">➕ يجب أن يطابق</button>
+    <button class="btn" id="addShouldnt" data-i18n="addShouldnt">➕ يجب ألا يطابق</button>
+    <button class="btn primary" id="runTests" data-i18n="runTests">▶ تشغيل الكل</button>
+    <button class="btn" id="dlPytest" data-i18n="dlPytest">⬇ تنزيل pytest</button>
+  </div>
+  <div id="testSummary" style="margin-top:12px"></div>
+  <div class="tblwrap"><table id="testTable"></table></div>
+</section>
+
+<section class="glass panel" id="panel-learn">
+  <h2 data-i18n="learnH">🎓 الدليل السريع للتعابير النمطية في بايثون</h2>
+  <div class="tblwrap"><table id="cheatTable"></table></div>
+  <div class="warnbox" data-i18n="honestNote">بصراحة: المطابقة هنا تتم بمحرك المتصفح بعد تحويل صيغ بايثون الخاصة (?P&lt;name&gt;، \A، \Z، وضع x) تلقائياً. فروق دقيقة تبقى ممكنة (مثل \d مع أرقام عربية-هندية، أو المجموعات الذرية في بايثون 3.11+) — لذلك اختبر النمط النهائي دائماً بسكربت regex_lab.py على جهازك قبل الاعتماد عليه بالإنتاج.</div>
+</section>
+
+<footer>
+  <span data-i18n="foot1">استوديو التعابير النمطية ببايثون — مشروع حقيقي من البرنامج اليومي، نصّك ونمطك يبقيان على جهازك؛ فقط سؤالك العام لصابونة يُرسل لخادمها.</span><br>
+  <span class="credit">المبرمج مرتضى · Programmer Mortada</span>
+</footer>
+</div>
+
+<button id="sabBtn" aria-label="Sabouna AI" title="صابونة AI — مساعد المشروع | Sabouna AI assistant"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="Sabouna AI">
+  <div class="hd"><span style="width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8a8a,#e11d2e 60%,#8f0f1d);display:inline-block"></span><span data-i18n="sabTitle">صابونة AI — مساعد المشروع</span><button class="btn small" id="sabClose" style="margin-inline-start:auto">✕</button></div>
+  <div id="sabMsgs"></div>
+  <div class="chips" id="sabChips"></div>
+  <form id="sabForm"><input id="sabInput" autocomplete="off" dir="auto"><button class="btn primary" type="submit" data-i18n="send">إرسال</button></form>
+</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang=localStorage.getItem("prs-lang")||"ar";
+const T={
+ar:{title:"استوديو التعابير النمطية ببايثون",subtitle:"اختبر نمط Python regex فعلياً على نصّك: شرح كل رمز، استخراج وتصدير، استبدال، مكتبة أنماط جاهزة، توليد كود بايثون واختبارات وحدة — كل الحسابات حقيقية من نمطك ونصّك.",credit:"المبرمج مرتضى · Programmer Mortada",dashTitle:"لوحة التحكم الحية",kMatches:"تطابق حقيقي في نصّك",kCoverage:"تغطية النص بالتطابقات",kGroups:"مجموعات التقاط في النمط",kAvg:"متوسط طول التطابق (حرف)",kTime:"زمن المطابقة المقاس فعلياً",kRisk:"درجة خطر التراجع الكارثي (إرشادية)",chHist:"توزيع أطوال التطابقات",chLines:"كثافة التطابق لكل سطر",tabTester:"🔎 المختبر",tabExtract:"📤 الاستخراج والتصدير",tabReplace:"🔁 الاستبدال",tabLibrary:"📚 مكتبة الأنماط",tabCode:"🐍 كود بايثون",tabTests:"✅ اختبارات الوحدة",tabLearn:"🎓 الدليل السريع",testerH:"🔎 مختبر النمط",testerNote:"اكتب نمط بايثون (يدعم (?P<name>...) و(?P=name) و\\A و\\Z ووضع x المطوّل — تُحوَّل بأمان لمحرك المتصفح مع تنبيهات صريحة عند أي اختلاف). المطابقة تحدث فوراً أثناء الكتابة.",patternL:"النمط (Python regex)",fI:"تجاهل حالة الأحرف",fM:"متعدد الأسطر ^ $",fS:"النقطة تشمل السطر الجديد",fX:"مطوّل (مسافات وتعليقات)",fU:"يونيكود (افتراضي ببايثون)",textL:"نص الاختبار (بياناتك الحقيقية — تبقى على جهازك)",sEmails:"مثال: رسائل بريد",sLogs:"مثال: سجل خادم",sPhones:"مثال: أرقام عراقية",bench:"⏱ قياس الأداء ×50",upload:"📂 رفع ملف نصي",highlightL:"التطابقات مظللة داخل النص",explainL:"شرح النمط رمزاً رمزاً",matchTableL:"جدول التطابقات والمجموعات",extractH:"📤 استخراج التطابقات وتصديرها",extractNote:"كل تطابق ومجموعاته من نصّك الحالي، جاهز للتنزيل كـCSV أو JSON أو نص — مفيد لتنظيف السجلات والبيانات قبل إدخالها بايثون.",copy:"📋 نسخ التطابقات",replaceH:"🔁 الاستبدال (re.sub)",replaceNote:"استخدم صيغة بايثون في الاستبدال: \\1 للمجموعة الأولى و\\g<name> للمجموعة المسماة. النتيجة وعدد الاستبدالات محسوبان فعلياً.",replL:"نص الاستبدال",replResultL:"النص بعد الاستبدال",copyResult:"📋 نسخ النتيجة",dlResult:"⬇ تنزيل النتيجة",libraryH:"📚 مكتبة أنماط جاهزة ومُختبَرة",libraryNote:"اضغط «استخدام» فينتقل النمط للمختبر، أو اختبر قيمة واحدة فوراً بمطابقة كاملة fullmatch كما في بايثون.",codeH:"🐍 كود بايثون جاهز من نمطك",codeNote:"كود حقيقي بمكتبة re القياسية فقط، بنفس النمط والأعلام التي اخترتها. شغّله كما هو أو نزّل سكربت regex_lab.py الكامل من المستودع.",copyCode:"📋 نسخ الكود",dlCode:"⬇ تنزيل regex_snippet.py",testsH:"✅ اختبارات وحدة لنمطك",testsNote:"حالات «يجب أن يطابق / يجب ألا يطابق» تُفحص فعلياً بمطابقة كاملة fullmatch. أضف حالاتك واحفظها على جهازك، ثم نزّلها كملف pytest جاهز.",casePh:"قيمة للاختبار…",addShould:"➕ يجب أن يطابق",addShouldnt:"➕ يجب ألا يطابق",runTests:"▶ تشغيل الكل",dlPytest:"⬇ تنزيل pytest",learnH:"🎓 الدليل السريع للتعابير النمطية في بايثون",honestNote:"بصراحة: المطابقة هنا تتم بمحرك المتصفح بعد تحويل صيغ بايثون الخاصة ((?P<name>، \\A، \\Z، وضع x) تلقائياً. فروق دقيقة تبقى ممكنة (مثل \\d مع أرقام عربية-هندية، أو المجموعات الذرية في بايثون 3.11+) — لذلك اختبر النمط النهائي دائماً بسكربت regex_lab.py على جهازك قبل الاعتماد عليه بالإنتاج.",foot1:"استوديو التعابير النمطية ببايثون — مشروع حقيقي من البرنامج اليومي، كل الحسابات على جهازك ولا تُرسل بياناتك لأي خادم.",sabTitle:"صابونة AI — مساعد المشروع",send:"إرسال"},
+en:{title:"Python Regex Studio",subtitle:"Test a Python regex for real on your own text: token-by-token explanation, extraction & export, substitution, a ready pattern library, Python code generation and unit tests — every number computed from your pattern and text.",credit:"Programmer Mortada · المبرمج مرتضى",dashTitle:"Live Dashboard",kMatches:"Real matches in your text",kCoverage:"Text coverage by matches",kGroups:"Capture groups in pattern",kAvg:"Average match length (chars)",kTime:"Measured matching time",kRisk:"Catastrophic-backtracking risk (heuristic)",chHist:"Match length distribution",chLines:"Match density per line",tabTester:"🔎 Tester",tabExtract:"📤 Extract & Export",tabReplace:"🔁 Replace",tabLibrary:"📚 Pattern Library",tabCode:"🐍 Python Code",tabTests:"✅ Unit Tests",tabLearn:"🎓 Quick Guide",testerH:"🔎 Pattern Tester",testerNote:"Write a Python pattern ((?P<name>...), (?P=name), \\A, \\Z and verbose x mode are converted safely for the browser engine, with explicit notes on any difference). Matching updates live as you type.",patternL:"Pattern (Python regex)",fI:"Ignore case",fM:"Multiline ^ $",fS:"Dot matches newline",fX:"Verbose (spaces & comments)",fU:"Unicode (Python default)",textL:"Test text (your real data — stays on your device)",sEmails:"Sample: emails",sLogs:"Sample: server log",sPhones:"Sample: Iraqi numbers",bench:"⏱ Benchmark ×50",upload:"📂 Upload text file",highlightL:"Matches highlighted in text",explainL:"Pattern explained token by token",matchTableL:"Matches & groups table",extractH:"📤 Extract & export matches",extractNote:"Every match and its groups from your current text, ready to download as CSV, JSON or TXT — handy for cleaning logs and data before Python.",copy:"📋 Copy matches",replaceH:"🔁 Substitution (re.sub)",replaceNote:"Use Python syntax in the replacement: \\1 for group 1 and \\g<name> for a named group. Result and substitution count are computed for real.",replL:"Replacement text",replResultL:"Text after substitution",copyResult:"📋 Copy result",dlResult:"⬇ Download result",libraryH:"📚 Ready, tested pattern library",libraryNote:"Tap “Use” to load a pattern into the tester, or validate one value instantly with a full match, exactly like Python fullmatch.",codeH:"🐍 Ready Python code from your pattern",codeNote:"Real code using only the standard re module, with your exact pattern and flags. Run it as-is, or grab the full regex_lab.py CLI from the repo.",copyCode:"📋 Copy code",dlCode:"⬇ Download regex_snippet.py",testsH:"✅ Unit tests for your pattern",testsNote:"“Should match / should not match” cases are checked for real with fullmatch. Add your cases (saved on your device), then download them as a ready pytest file.",casePh:"Value to test…",addShould:"➕ Should match",addShouldnt:"➕ Should not match",runTests:"▶ Run all",dlPytest:"⬇ Download pytest",learnH:"🎓 Python regex quick guide",honestNote:"Honestly: matching here runs on the browser engine after auto-converting Python-specific syntax ((?P<name>, \\A, \\Z, x mode). Subtle differences remain possible (e.g. \\d with Arabic-Indic digits, or atomic groups in Python 3.11+) — always verify the final pattern with regex_lab.py on your machine before production use.",foot1:"Python Regex Studio — a real daily-program project; your text and pattern stay on your device; only a general question to Sabouna is sent to her server.",sabTitle:"Sabouna AI — project assistant",send:"Send"}};
+const t=k=>(T[lang][k]||k);
+</script>
+<script>
+"use strict";
+const SAMPLES={
+emails:"تواصل معنا: support@company.iq أو sales.team+2026@example.com\nالمبرمج مرتضى: mortada.dev@gmail.com — والموقع https://example.org\nبريد خاطئ: not-an-email@ و @missing.com و a@b",
+logs:'192.168.1.10 - - [17/Dec/2026:08:00:01 +0300] "GET /index.html HTTP/1.1" 200 4312\n10.0.0.5 - - [17/Dec/2026:08:00:04 +0300] "POST /api/login HTTP/1.1" 401 128\n192.168.1.10 - - [17/Dec/2026:08:01:19 +0300] "GET /assets/app.js HTTP/1.1" 304 0',
+phones:"اتصل بينا: 07701234567 أو +964 780 123 4567\nرقم المكتب 0790-555-1234، ورقم قصير خاطئ 0770123\nبغداد 2026 — السعر 250,000 دينار"};
+let state={matches:[],error:null,warnings:[],groupNames:[],groupCount:0,ms:null,risk:0,riskWhy:[],tokens:[],truncated:false,blocked:false,textCp:0};
+let cases=(()=>{try{return JSON.parse(localStorage.getItem("prs-cases")||"null");}catch(e){return null;}})()||[{v:"mortada.dev@gmail.com",should:true},{v:"not-an-email@",should:false},{v:"a@b.co",should:true}];
+const logEl=$("#eventLog");
+function logEvent(ar,en){const d=document.createElement("div");const time=new Date().toLocaleTimeString(lang==="ar"?"ar-IQ":"en-GB");d.textContent="["+time+"] "+(lang==="ar"?ar:en);logEl.prepend(d);while(logEl.children.length>30)logEl.lastChild.remove();}
+function selectedFlags(){return $$("#flags input:checked").map(i=>i.value);}
+function stripVerbose(p){let out="",inClass=false,firstInClass=false;
+  for(let i=0;i<p.length;i++){const c=p[i];
+    if(c==="\\"&&i+1<p.length){out+=c+p[++i];firstInClass=false;continue;}
+    if(inClass){out+=c;if(c==="]"&&!firstInClass)inClass=false;else if(!(firstInClass&&c==="^"))firstInClass=false;continue;}
+    if(c==="["){inClass=true;firstInClass=true;out+=c;continue;}
+    if(c==="#"){while(i<p.length&&p[i]!=="\n")i++;continue;}
+    if(c===" "||c==="\t"||c==="\n"||c==="\r"||c==="\f"||c==="\v")continue;
+    out+=c;}
+  return out;}
+function extractInlineFlags(p,initialFlags){
+  const found=new Set();let out="",inClass=false,firstInClass=false,verbose=(initialFlags||[]).includes("x");
+  for(let i=0;i<p.length;i++){const c=p[i];
+    if(c==="\\"&&i+1<p.length){out+=c+p[++i];firstInClass=false;continue;}
+    if(inClass){out+=c;if(c==="]"&&!firstInClass)inClass=false;else if(!(firstInClass&&c==="^"))firstInClass=false;continue;}
+    if(c==="["){inClass=true;firstInClass=true;out+=c;continue;}
+    if(verbose&&c==="#"){while(i<p.length&&p[i]!=="\n"){out+=p[i];i++;}if(i<p.length)out+=p[i];continue;}
+    if(p.startsWith("(?#",i)){const e=p.indexOf(")",i);if(e>-1){out+=p.slice(i,e+1);i=e;continue;}}
+    const m=p.slice(i).match(/^\(\?([imsxau]+)\)/);
+    if(m){[...m[1]].forEach(ch=>found.add(ch));if(m[1].includes("x"))verbose=true;i+=m[0].length-1;continue;}
+    out+=c;}
+  return{src:out,found};
+}
+function effectiveFlags(p,flags){const ex=extractInlineFlags(p,flags);return[...new Set([...flags,...ex.found])];}
+function convertPattern(p,flags){
+  const warns=[];const flagSet=new Set(flags);
+  const ex=extractInlineFlags(p,flags);let src=ex.src;
+  const inlineApplied=ex.found.size>0;ex.found.forEach(ch=>flagSet.add(ch));
+  if(inlineApplied)warns.push({ar:"أعلام مضمّنة (?...) طُبّقت على كامل النمط بالمتصفح (ببايثون تسري من موضعها، وبوسط النمط قد تكون خطأ).",en:"Inline flags (?...) applied to the whole pattern in the browser (in Python they apply from their position and mid-pattern may error)."});
+  if(/\(\?L\)|\(\?-[a-z]+\)/.test(src))warns.push({ar:"صيغة (?L) أو إلغاء علم عام (?-i) غير مدعومة بالمتصفح — جرّبها بـregex_lab.py.",en:"(?L) or global flag-off (?-i) is not supported in the browser — test with regex_lab.py."});
+  if(flagSet.has("x"))src=stripVerbose(src);
+  if(flagSet.has("a"))warns.push({ar:"علم a (ASCII) ببايثون يجعل \\d\\w\\s ASCII — وهو سلوك المتصفح أصلاً.",en:"Python's a (ASCII) flag makes \\d\\w\\s ASCII — already the browser behaviour."});
+  // scanner: respect escapes and character classes
+  let out="",inClass=false,firstInClass=false;
+  for(let i=0;i<src.length;i++){const c=src[i];
+    if(c==="\\"&&i+1<src.length){const n=src[i+1];
+      if(!inClass&&n==="A"){out+="(?<![\\s\\S])";warns.push({ar:"\\A حُوّلت لبداية النص تماماً.",en:"\\A converted to absolute start of text."});i++;continue;}
+      if(!inClass&&n==="Z"){out+="(?![\\s\\S])";warns.push({ar:"\\Z حُوّلت لنهاية النص تماماً.",en:"\\Z converted to absolute end of text."});i++;continue;}
+      if(n==="a"){out+="\\x07";i++;continue;}
+      if(n==="U"&&/^[0-9a-fA-F]{8}/.test(src.slice(i+2,i+10))){out+="\\u{"+src.slice(i+2,i+10).replace(/^0+/,"")+"}";i+=9;continue;}
+      if(!inClass&&" #-,/!\"'`<>=:;@%&_~".includes(n)){out+=n;i++;continue;}
+      out+=c+n;i++;firstInClass=false;continue;}
+    if(inClass){
+      if(firstInClass&&c==="]"){out+="\\]";firstInClass=false;continue;}
+      out+=c;if(c==="]"&&!firstInClass)inClass=false;else if(!(firstInClass&&c==="^"))firstInClass=false;continue;}
+    if(c==="["){inClass=true;firstInClass=true;out+=c;continue;}
+    if(src.startsWith("(?#",i)){const e=src.indexOf(")",i);if(e>-1){i=e;continue;}}
+    if(src.startsWith("(?P<",i)){const e=src.indexOf(">",i);if(e>-1){out+="(?<"+src.slice(i+4,e)+">";i=e;continue;}}
+    if(src.startsWith("(?P=",i)){const e=src.indexOf(")",i);if(e>-1){out+="\\k<"+src.slice(i+4,e)+">";i=e;continue;}}
+    out+=c;}
+  src=out;
+  if(/\(\?>/.test(src))warns.push({ar:"مجموعة ذرية (?>...) مدعومة ببايثون 3.11+ لكن لا بمحرك المتصفح — جرّبها بـregex_lab.py.",en:"Atomic group (?>...) works in Python 3.11+ but not the browser engine — test it with regex_lab.py."});
+  if(/[*+?}]\+(?![*+?])/.test(src)&&/[*+?]\+|\}\+/.test(src))warns.push({ar:"كمّية استحواذية (مثل *+) مدعومة ببايثون 3.11+ لكن لا بالمتصفح.",en:"Possessive quantifier (e.g. *+) works in Python 3.11+ but not in the browser."});
+  if(/\(\?\((?:\d+|[A-Za-z_]\w*)\)/.test(src))warns.push({ar:"الشرطية (?(1)...) صيغة بايثون لا يدعمها المتصفح — جرّبها بـregex_lab.py.",en:"Conditional (?(1)...) is Python syntax the browser cannot run — test with regex_lab.py."});
+  if(/\\p\{/.test(src))warns.push({ar:"\\p{...} صيغة متصفح/يونيكود يرفضها بايثون re (bad escape).",en:"\\p{...} is browser/Unicode syntax that Python re rejects (bad escape)."});
+  const named=[...p.matchAll(/\(\?P<([^>]+)>/g)].map(m=>m[1]);
+  if(new Set(named).size!==named.length)warns.push({ar:"أسماء مجموعات مكررة: بايثون يرفضها (redefinition of group name) ولو قبلها المتصفح.",en:"Duplicate group names: Python rejects them (redefinition of group name) even if the browser accepts."});
+  if(/\\[dwsbB]/.test(src))warns.push({ar:"فرق مهم: \\d و\\w و\\s بيونيكود ببايثون افتراضياً (تشمل العربية والأرقام العربية-الهندية)، لكنها ASCII فقط بالمتصفح حتى مع علم u — قد تختلف النتائج عن بايثون.",en:"Important: \\d, \\w, \\s are Unicode in Python by default (Arabic letters and Arabic-Indic digits included) but ASCII-only in the browser even with the u flag — results may differ from Python."});
+  if(/\$(?![\s\S]*\(\?m\))/.test(src)&&!flagSet.has("m"))warns.push({ar:"تذكير: $ ببايثون يطابق أيضاً قبل سطر جديد أخير (abc$ على abc\\n) والمتصفح لا.",en:"Note: Python $ also matches before a final newline (abc$ on abc\\n); the browser does not."});
+  let jsFlags="g"+[...flagSet].filter(f=>"imsu".includes(f)).join("");
+  return{src,jsFlags,warns};
+}
+function groupInfo(p,flags){
+  if(flags&&flags.includes("x"))p=stripVerbose(p);
+  let count=0;const names=[];let inClass=false,firstInClass=false;
+  for(let i=0;i<p.length;i++){const c=p[i];
+    if(c==="\\"){i++;firstInClass=false;continue;}
+    if(inClass){if(c==="]"&&!firstInClass)inClass=false;else if(!(firstInClass&&c==="^"))firstInClass=false;continue;}
+    if(c==="["){inClass=true;firstInClass=true;continue;}
+    if(p.startsWith("(?#",i)){const e=p.indexOf(")",i);if(e>-1){i=e;continue;}}
+    if(c==="("){
+      if(p.startsWith("(?P<",i)){const end=p.indexOf(">",i);names.push(end>-1?p.slice(i+4,end):"?");count++;}
+      else if(p.startsWith("(?<",i)&&!/\(\?<[=!]/.test(p.slice(i,i+4))){const end=p.indexOf(">",i);names.push(end>-1?p.slice(i+3,end):"?");count++;}
+      else if(p[i+1]!=="?"){names.push(null);count++;}
+    }}
+  return{count,names};
+}
+function riskScore(p){
+  let s=0;const why=[];
+  const add=(n,ar,en)=>{s+=n;why.push({n,ar,en});};
+  // structural scan: blank escapes and character classes (keep length)
+  let q="",inClass=false,firstInClass=false;
+  for(let i=0;i<p.length;i++){const c=p[i];
+    if(c==="\\"&&i+1<p.length){q+="aa";i++;firstInClass=false;continue;}
+    if(inClass){q+="a";if(c==="]"&&!firstInClass)inClass=false;else if(!(firstInClass&&c==="^"))firstInClass=false;continue;}
+    if(c==="["){inClass=true;firstInClass=true;q+="a";continue;}
+    q+=c;}
+  const unboundedAfter=idx=>{const rest=q.slice(idx);const m=rest.match(/^(\*|\+|\{\d+,\}|\{,\d+\}|\{\d+,\d+\})/);
+    if(!m)return false;if(m[1]==="*"||m[1]==="+")return true;
+    const mm=m[1].match(/^\{(\d*),(\d*)\}$/);return mm&&mm[2]==="";};
+  let nested=false,altOverlap=false,altAny=false;
+  for(let i=0;i<q.length;i++){if(q[i]!=="(")continue;
+    if(q.startsWith("(?>",i))continue;
+    let depth=1,j=i+1;while(j<q.length&&depth>0){if(q[j]==="(")depth++;else if(q[j]===")")depth--;j++;}
+    if(depth>0)break;
+    const inner=q.slice(i+1,j-1).replace(/^\?(?::|P<[^>]*>|<[^>]*>|[=!]|<[=!])/, "");
+    if(!unboundedAfter(j))continue;
+    const hasQuant=/[*+]|\{\d*,\d*\}|\?/.test(inner.replace(/\(\?[^)]*\)/g,""));
+    const separated=/^[^\s*+?{()]+[*+]/.test(inner)||/[*+][^\s*+?{()]+$/.test(inner);
+    if(hasQuant&&!separated&&!/\+\+|\*\+/.test(inner))nested=true;
+    if(inner.includes("|")){altAny=true;const branches=inner.split("|").map(b=>b.replace(/[*+?{}]/g,""));
+      for(let a=0;a<branches.length;a++)for(let b=0;b<branches.length;b++)if(a!==b&&branches[a]&&branches[b].startsWith(branches[a]))altOverlap=true;
+      if(branches.some(b=>b===""))altOverlap=true;}
+  }
+  if(nested)add(65,"كمّية غير محدودة داخل مجموعة مكررة بلا فاصل — خطر تراجع كارثي حقيقي","Unbounded quantifier inside a repeated group with no separator — real catastrophic-backtracking risk");
+  if(altOverlap)add(70,"بدائل متداخلة داخل مجموعة مكررة (فرع يبدأ بفرع آخر) — خطر أُسّي","Overlapping alternatives inside a repeated group (one branch prefixes another) — exponential risk");
+  else if(altAny)add(12,"بدائل داخل مجموعة مكررة","Alternatives inside a repeated group");
+  if(/(\.\*){2,}|(\.\+){2,}/.test(q))add(20,"أكثر من .* أو .+ متتالية","Multiple consecutive .* or .+");
+  if(/\\[1-9]|\(\?P=/.test(p))add(8,"إحالات خلفية تبطئ المحرك","Backreferences slow the engine");
+  if(/\(\?<[=!]|\(\?[=!]/.test(p))add(6,"نظرات أمامية/خلفية","Lookarounds present");
+  if(p.length>120)add(8,"نمط طويل ("+p.length+" حرف)","Long pattern ("+p.length+" chars)");
+  if(!why.length)why.push({n:0,ar:"لا مؤشرات خطر واضحة في بنية النمط",en:"No clear risk indicators in the pattern structure"});
+  return{score:Math.min(100,s),why};
+}
+const ESC={d:["رقم [0-9] ويونيكود","a digit"],D:["ليس رقماً","not a digit"],w:["حرف كلمة (حرف/رقم/_ )","word character"],W:["ليس حرف كلمة","not a word character"],s:["مسافة بيضاء","whitespace"],S:["ليس مسافة","not whitespace"],b:["حد كلمة","word boundary"],B:["ليس حد كلمة","not a word boundary"],A:["بداية النص تماماً","absolute start"],Z:["نهاية النص تماماً","absolute end"],n:["سطر جديد","newline"],t:["جدولة Tab","tab"],r:["إرجاع العربة","carriage return"]};
+function tokenize(p,flags){
+  const toks=[];let i=0;
+  const push=(code,ar,en)=>toks.push({code,ar,en});
+  if(flags&&flags.includes("x")){push("(x)","وضع مطوّل: المسافات والتعليقات # خارج [...] تُتجاهل بالمطابقة","verbose mode: spaces and # comments outside [...] are ignored when matching");p=stripVerbose(p);}
+  while(i<p.length){
+    const c=p[i];
+    if(c==="\\"){const n=p[i+1]||"";
+      if(ESC[n])push("\\"+n,ESC[n][0],ESC[n][1]);
+      else if(n==="x"&&/^[0-9a-fA-F]{2}/.test(p.slice(i+2,i+4))){push(p.slice(i,i+4),"حرف بالهيكس "+p.slice(i,i+4),"hex character "+p.slice(i,i+4));i+=4;continue;}
+      else if(n==="u"&&/^[0-9a-fA-F]{4}/.test(p.slice(i+2,i+6))){push(p.slice(i,i+6),"حرف يونيكود "+p.slice(i,i+6),"Unicode character "+p.slice(i,i+6));i+=6;continue;}
+      else if(n==="U"&&/^[0-9a-fA-F]{8}/.test(p.slice(i+2,i+10))){push(p.slice(i,i+10),"حرف يونيكود "+p.slice(i,i+10),"Unicode character "+p.slice(i,i+10));i+=10;continue;}
+      else if(n==="N"&&p[i+2]==="{"){const e=p.indexOf("}",i);if(e>-1){push(p.slice(i,e+1),"حرف يونيكود بالاسم","named Unicode character");i=e+1;continue;}push("\\N","حرف يونيكود بالاسم (غير مغلق)","named Unicode character (unclosed)");}
+      else if(/[1-9]/.test(n))push("\\"+n,"إحالة للمجموعة رقم "+n,"backreference to group "+n);
+      else if("pPgGkQEz".includes(n))push("\\"+n,"⚠️ هروب لا يقبله بايثون re (bad escape)","⚠️ escape Python re rejects (bad escape)");
+      else push("\\"+n,"حرف مهرب: "+n,"escaped literal: "+n);
+      i+=2;continue;}
+    if(p.startsWith("(?P<",i)){const e=p.indexOf(">",i);if(e===-1){push(p.slice(i),"⚠️ مجموعة مسماة غير مكتملة (ينقص >)","⚠️ incomplete named group (missing >)");break;}push(p.slice(i,e+1),"بداية مجموعة مسماة «"+p.slice(i+4,e)+"»","start of named group '"+p.slice(i+4,e)+"'");i=e+1;continue;}
+    if(p.startsWith("(?P=",i)){const e=p.indexOf(")",i);if(e===-1){push(p.slice(i),"⚠️ إحالة مسماة غير مكتملة","⚠️ incomplete named backreference");break;}push(p.slice(i,e+1),"نفس نص المجموعة «"+p.slice(i+4,e)+"»","same text as group '"+p.slice(i+4,e)+"'");i=e+1;continue;}
+    if(p.startsWith("(?#",i)){const e=p.indexOf(")",i);if(e===-1){push(p.slice(i),"⚠️ تعليق غير مغلق","⚠️ unclosed comment");break;}push(p.slice(i,e+1),"تعليق داخل النمط (يُتجاهل)","in-pattern comment (ignored)");i=e+1;continue;}
+    if(p.startsWith("(?>",i)){push("(?>","مجموعة ذرية (بايثون 3.11+، بلا تراجع)","atomic group (Python 3.11+, no backtracking)");i+=3;continue;}
+    if(/^\(\?\((?:\d+|[^\s)]+)\)/.test(p.slice(i))){const m=p.slice(i).match(/^\(\?\((?:\d+|[^\s)]+)\)/);push(m[0],"شرطية: إن شاركت المجموعة المذكورة","conditional: if the named/numbered group participated");i+=m[0].length;continue;}
+    if(/^\(\?[a-zA-Z]*(?:-[a-zA-Z]*)?[:)]/.test(p.slice(i))&&p[i+2]!=="P"){const m=p.slice(i).match(/^\(\?([a-zA-Z]*(?:-[a-zA-Z]*)?)([:)])/);
+      push(m[0],m[2]===":"?("أعلام "+m[1]+" على هذه المجموعة فقط"):("أعلام عامة "+m[1]+" من هنا"),m[2]===":"?("flags "+m[1]+" for this group only"):("global flags "+m[1]+" from here"));i+=m[0].length;continue;}
+    if(p.startsWith("(?:",i)){push("(?:","مجموعة غير ملتقطة","non-capturing group");i+=3;continue;}
+    if(p.startsWith("(?=",i)){push("(?=","نظرة أمامية إيجابية: يجب أن يلي","positive lookahead: must be followed by");i+=3;continue;}
+    if(p.startsWith("(?!",i)){push("(?!" ,"نظرة أمامية سلبية: يجب ألا يلي","negative lookahead: must not be followed by");i+=3;continue;}
+    if(p.startsWith("(?<=",i)){push("(?<=","نظرة خلفية إيجابية: يجب أن يسبق","positive lookbehind: must be preceded by");i+=4;continue;}
+    if(p.startsWith("(?<!",i)){push("(?<!","نظرة خلفية سلبية: يجب ألا يسبق","negative lookbehind: must not be preceded by");i+=4;continue;}
+    if(p.startsWith("(?<",i)){const e=p.indexOf(">",i);if(e===-1){push(p.slice(i),"⚠️ مجموعة مسماة غير مكتملة","⚠️ incomplete named group");break;}push(p.slice(i,e+1),"مجموعة مسماة «"+p.slice(i+3,e)+"»","named group '"+p.slice(i+3,e)+"'");i=e+1;continue;}
+    if(c==="("){push("(","بداية مجموعة التقاط","start of capture group");i++;continue;}
+    if(c===")"){push(")","نهاية مجموعة","end of group");i++;continue;}
+    if(c==="["){let j=i+1;if(p[j]==="^")j++;if(p[j]==="]")j++;while(j<p.length&&p[j]!=="]"){if(p[j]==="\\")j++;j++;}
+      if(j>=p.length){push(p.slice(i),"⚠️ فئة أحرف غير مغلقة","⚠️ unclosed character class");break;}
+      const cls=p.slice(i,j+1);push(cls,cls[1]==="^"?"أي حرف عدا المذكورة":"واحد من الأحرف/المديات المذكورة",cls[1]==="^"?"any char except those listed":"one of the listed chars/ranges");i=j+1;continue;}
+    if(c==="*"||c==="+"||c==="?"){let q=c,ar=c==="*"?"صفر أو أكثر من السابق مباشرة (آخر حرف أو مجموعة)":c==="+"?"واحد أو أكثر من السابق مباشرة":"السابق مباشرة اختياري (صفر أو واحد)",en=c==="*"?"zero or more of the immediately previous token":c==="+"?"one or more of the immediately previous token":"immediately previous token optional (zero or one)";if(p[i+1]==="?"){q+="?";ar+=" — كسول (الأقصر)";en+=" — lazy (shortest)";i++;}else if(p[i+1]==="+"){q+="+";ar+=" — استحواذي";en+=" — possessive";i++;}push(q,ar,en);i++;continue;}
+    if(c==="{"){const m=p.slice(i).match(/^\{(\d*)(,(\d*))?\}/);if(m&&(m[1]||m[2])){let q=m[0],extraAr="",extraEn="";
+        if(p[i+q.length]==="?"){q+="?";extraAr=" — كسول";extraEn=" — lazy";}
+        else if(p[i+q.length]==="+"){q+="+";extraAr=" — استحواذي";extraEn=" — possessive";}
+        push(q,"تكرار السابق مباشرة "+m[0]+extraAr,"repeat previous token "+m[0]+extraEn);i+=q.length;continue;}}
+    if(c==="^"){push("^","بداية النص/السطر","start of text/line");i++;continue;}
+    if(c==="$"){push("$","نهاية النص/السطر","end of text/line");i++;continue;}
+    if(c==="."){push(".","أي حرف (عدا السطر الجديد غالباً)","any character (usually except newline)");i++;continue;}
+    if(c==="|"){push("|","أو: بديل آخر","or: alternative");i++;continue;}
+    let j=i;while(j<p.length&&!"\\()[]{}*+?^$.|".includes(p[j]))j++;
+    if(j===i)j++;
+    push(p.slice(i,j),"نص حرفي: "+p.slice(i,j),"literal text: "+p.slice(i,j));i=j;
+  }
+  return toks;
+}
+let riskOverrideKey="";
+function textKey(t){let h=0;for(let i=0;i<t.length;i+=Math.max(1,Math.floor(t.length/200)))h=(h*31+t.charCodeAt(i))>>>0;return t.length+":"+h;}
+function cpIndexMap(text){const map=new Uint32Array(text.length+1);let cp=0;
+  for(let i=0;i<text.length;){const ch=text.codePointAt(i),w=ch>0xFFFF?2:1;map[i]=cp;if(w===2)map[i+1]=cp;cp++;i+=w;}
+  map[text.length]=cp;return{map,total:cp};}
+function patternErrorHint(msg){
+  const hints=[[/unterminated group|unmatched|missing \)/i,"مجموعة غير مغلقة — أضف )","unclosed group — add )"],
+  [/unterminated character class|missing \]/i,"فئة أحرف غير مغلقة — أضف ]","unclosed character class — add ]"],
+  [/nothing to repeat|lone quantifier/i,"كمّية (* + ?) بلا شيء قبلها","quantifier (* + ?) with nothing before it"],
+  [/invalid group|unknown group|invalid capture/i,"اسم/رقم مجموعة غير صالح","invalid group name/number"],
+  [/invalid escape|bad escape/i,"هروب غير صالح في هذا المحرك","invalid escape in this engine"],
+  [/numbers out of order|invalid quantifier/i,"مدى تكرار غير صالح مثل {3,1}","invalid repeat range like {3,1}"]];
+  for(const h of hints)if(h[0].test(msg))return lang==="ar"?(" — تلميح: "+h[1]):(" — hint: "+h[2]);
+  return "";}
+function runMatch(){
+  const pattern=$("#pattern").value, text=$("#testText").value, flags=selectedFlags();
+  const effFlags=effectiveFlags(pattern,flags);
+  const gi=groupInfo(pattern,effFlags);state.groupCount=gi.count;state.groupNames=gi.names;
+  state.tokens=tokenize(pattern,effFlags);
+  const risk=riskScore(pattern);state.risk=risk.score;state.riskWhy=risk.why;
+  state.matches=[];state.error=null;state.ms=null;state.truncated=false;state.blocked=false;
+  if(!pattern){state.warnings=[];render();return;}
+  if(text.length>200000){state.warnings=[];state.error=lang==="ar"?"النص أكبر من 200,000 حرف — قصّره أو استخدم regex_lab.py على جهازك.":"Text exceeds 200,000 chars — shorten it or use regex_lab.py locally.";render();return;}
+  const conv=convertPattern(pattern,flags);state.warnings=conv.warns;
+  let re;
+  try{re=new RegExp(conv.src,conv.jsFlags);}
+  catch(e){state.error=(lang==="ar"?"خطأ في النمط: ":"Pattern error: ")+e.message+patternErrorHint(e.message);render();return;}
+  if(state.risk>=65&&riskOverrideKey!==pattern+"|"+flags.join("")+"|"+textKey(text)){
+    state.blocked=true;
+    state.error=lang==="ar"?("⛔ أُوقفت المطابقة حمايةً لجهازك: درجة خطر التراجع الكارثي "+state.risk+"/100 وقد يجمّد هذا النمط الصفحة. عدّل النمط، أو اضغط «تشغيل رغم الخطر» إن كنت واثقاً.")
+      :("⛔ Matching paused to protect your device: catastrophic-backtracking risk "+state.risk+"/100 — this pattern may freeze the page. Fix it, or press “Run despite risk” if you are sure.");
+    render();return;}
+  const cp=cpIndexMap(text);state.textCp=cp.total;
+  const t0=performance.now();let m,guard=0;
+  while((m=re.exec(text))!==null&&guard<5000){
+    const named={};state.groupNames.forEach((n,idx)=>{if(n)named[n]=m[idx+1]===undefined?null:m[idx+1];});
+    state.matches.push({text:m[0],index:m.index,cpIndex:cp.map[m.index],cpLen:[...m[0]].length,groups:m.slice(1).map(g=>g===undefined?null:g),named});
+    if(m[0].length===0){const ch=text.codePointAt(re.lastIndex);re.lastIndex+=ch===undefined?1:(ch>0xFFFF?2:1);}
+    guard++;
+  }
+  state.ms=performance.now()-t0;
+  if(guard>=5000&&re.exec(text)!==null){state.truncated=true;state.warnings.push({ar:"⚠️ توقف الحساب عند 5000 تطابق حمايةً للهاتف — مؤشرات اللوحة والتصدير من أول 5000 فقط. استخدم regex_lab.py للنص الكامل.",en:"⚠️ Counting stopped at 5,000 matches to protect your phone — dashboard and exports cover the first 5,000 only. Use regex_lab.py for the full text."});}
+  render();
+}
+function fmtMs(ms){if(ms==null)return"—";return ms<1?ms.toFixed(2)+" ms":ms.toFixed(1)+" ms";}
+function animateNum(el,val,suffix){if(el._raf)cancelAnimationFrame(el._raf);const from=parseFloat(el.dataset.v||"0"),t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/550);el.textContent=(from+(val-from)*(1-Math.pow(1-k,3))).toFixed(val%1?1:0)+(suffix||"");if(k<1)el._raf=requestAnimationFrame(step);};el.dataset.v=val;el._raf=requestAnimationFrame(step);}
+function render(){
+  const text=$("#testText").value, ms=state.matches;
+  const coveredCp=ms.reduce((a,m)=>a+m.cpLen,0);
+  const textCp=state.textCp!==undefined?state.textCp:[...text].length;
+  const coverage=textCp?Math.min(100,coveredCp/textCp*100):0;
+  animateNum($("#kMatches"),ms.length);
+  animateNum($("#kCoverage"),Math.round(coverage*10)/10,"%");
+  $("#kCoverageBar").style.width=coverage+"%";
+  animateNum($("#kGroups"),state.groupCount);
+  animateNum($("#kAvg"),ms.length?Math.round(coveredCp/ms.length*10)/10:0);
+  $("#kTime").textContent=fmtMs(state.ms);
+  animateNum($("#kRisk"),state.risk);
+  $("#kRiskBar").style.width=state.risk+"%";
+  // histogram: exact lengths when span small, else 8 buckets; counts visible
+  const hist=$("#hist");hist.innerHTML="";
+  if(ms.length){const lens=ms.map(m=>m.cpLen),mx=Math.max(...lens),mn=Math.min(...lens);
+    let buckets=[];
+    if(mx-mn<=7){for(let l=mn;l<=mx;l++)buckets.push({label:l,n:lens.filter(x=>x===l).length});}
+    else{const span=mx-mn+1,arr=new Array(8).fill(0);lens.forEach(l=>arr[Math.min(7,Math.floor((l-mn)/span*8))]++);
+      buckets=arr.map((n,i)=>({label:mn+Math.floor(i*span/8),n}));}
+    const bmax=Math.max(...buckets.map(b=>b.n));
+    buckets.forEach(b=>{const col=document.createElement("div");col.className="col";
+      col.innerHTML='<div class="n">'+b.n+'</div><div class="fill" style="height:'+Math.max(3,b.n/bmax*62)+'px"></div><div class="n">'+b.label+'</div>';
+      hist.appendChild(col);});
+  }else hist.innerHTML='<div class="mut">'+(state.error?(lang==="ar"?"لا نتائج بسبب خطأ/إيقاف أعلاه":"No results — see the error/pause above"):(lang==="ar"?"لا تطابقات بعد":"No matches yet"))+"</div>";
+  // per-line coverage: first 14 lines only, single pass over sorted matches
+  const lc=$("#lineChart");lc.innerHTML="";
+  const allLines=text.split("\n");
+  if(!text)lc.innerHTML='<div class="mut">—</div>';
+  else{let pos=0,mi=0;
+    allLines.slice(0,14).forEach((ln,i)=>{const start=pos,end=start+ln.length;pos=end+1;
+      while(mi<ms.length&&ms[mi].index+ms[mi].text.length<=start)mi++;
+      let cov=0;for(let k=mi;k<ms.length&&ms[k].index<end;k++){const a=Math.max(ms[k].index,start),b=Math.min(ms[k].index+ms[k].text.length,end);cov+=Math.max(0,b-a);}
+      const c=ln.length?cov/ln.length*100:0;
+      const r=document.createElement("div");r.className="lrow";
+      r.innerHTML="<span>"+(lang==="ar"?"سطر ":"Line ")+(i+1)+'</span><div class="bar"><i style="width:'+c+'%"></i></div><span>'+Math.round(c)+"%</span>";
+      lc.appendChild(r);});
+    if(allLines.length>14){const d=document.createElement("div");d.className="mut";
+      d.textContent=lang==="ar"?("… و"+(allLines.length-14)+" سطراً آخر غير معروض في الرسم"):("… and "+(allLines.length-14)+" more lines not shown in the chart");
+      lc.appendChild(d);}}
+  // errors & warnings (+ run-despite-risk button)
+  $("#patternErr").innerHTML=state.error?'<div class="err">⚠️ '+esc(state.error)+(state.blocked?' <button class="btn small" id="riskRun">'+(lang==="ar"?"تشغيل رغم الخطر":"Run despite risk")+"</button>":"")+"</div>":"";
+  if(state.blocked){const b=$("#riskRun");if(b)b.onclick=()=>{riskOverrideKey=$("#pattern").value+"|"+selectedFlags().join("")+"|"+textKey($("#testText").value);runMatch();};}
+  const riskNote=state.risk>=40?[{ar:"درجة الخطر "+state.risk+"/100: "+state.riskWhy.filter(w=>w.n).map(w=>w.ar).join("؛ "),en:"Risk "+state.risk+"/100: "+state.riskWhy.filter(w=>w.n).map(w=>w.en).join("; ")}]:[];
+  const allWarn=[...state.warnings,...riskNote];
+  $("#patternWarn").innerHTML=allWarn.length?'<div class="warnbox">💡 '+allWarn.map(w=>esc(lang==="ar"?w.ar:w.en)).join("<br>")+"</div>":"";
+  // highlight (capped rendering for huge text / many marks)
+  const hl=$("#highlight");
+  if(!text)hl.innerHTML='<span class="mut">'+(lang==="ar"?"الصق نصاً لترى التطابقات مظللة.":"Paste text to see highlighted matches.")+"</span>";
+  else if(text.length>200000)hl.innerHTML='<span class="mut">'+(lang==="ar"?"النص أكبر من الحد — لا يُعرض هنا. قصّره أو استخدم regex_lab.py.":"Text exceeds the limit — not rendered here. Shorten it or use regex_lab.py.")+"</span>";
+  else{const cap=60000,shown=text.slice(0,cap);let out="",last=0,marks=0;
+    for(const m of ms){if(m.index>=cap||marks>=1000)break;
+      out+=esc(shown.slice(last,m.index))+'<mark class="'+(marks%2?"alt":"")+'" title="#'+(marks+1)+" @"+m.cpIndex+'">'+esc(m.text||"∅")+"</mark>";
+      last=Math.min(cap,m.index+m.text.length);marks++;}
+    out+=esc(shown.slice(last));
+    if(text.length>cap||ms.length>marks)out+='<div class="mut">… '+(lang==="ar"?"العرض مقصوص لحماية الهاتف (الجدول والتصدير أشمل)":"preview truncated to protect your phone (table/export cover more)")+"</div>";
+    hl.innerHTML=out;}
+  // explain
+  $("#explain").innerHTML=state.tokens.length?state.tokens.map((tk,i)=>'<div class="tok" style="animation-delay:'+Math.min(i*35,600)+'ms"><code>'+esc(tk.code)+"</code><span>"+esc(lang==="ar"?tk.ar:tk.en)+"</span></div>").join(""):'<div class="tok"><span>'+(lang==="ar"?"اكتب نمطاً لشرحه.":"Type a pattern to explain it.")+"</span></div>";
+  renderMatchTables();renderReplace();renderCode();
+  if(typeof renderTests==="function"&&cases.length)renderTests(state.blocked?cases.map(()=>({err:lang==="ar"?"موقوف لدرجة الخطر":"paused for risk"})):cases.map(c=>fullMatch(c.v)));
+}
+function groupCols(){const cols=[];for(let i=1;i<=state.groupCount;i++){const name=state.groupNames[i-1];cols.push(name?("(?P<"+name+">)"):(lang==="ar"?"مجموعة ":"Group ")+i);}return cols;}
+function renderMatchTables(){
+  const cols=groupCols();
+  const head="<tr><th>#</th><th>"+(lang==="ar"?"التطابق":"Match")+"</th><th>"+(lang==="ar"?"الموضع (نقاط يونيكود)":"Index (code points)")+"</th>"+cols.map(c=>"<th>"+esc(c)+"</th>").join("")+"</tr>";
+  const rows=state.matches.slice(0,300).map((m,i)=>"<tr><td>"+(i+1)+'</td><td class="mono">'+esc(m.text)+"</td><td>"+m.cpIndex+"</td>"+m.groups.map(g=>'<td class="mono">'+esc(g==null?"—":g)+"</td>").join("")+"</tr>").join("");
+  const empty='<tr><td colspan="'+(3+cols.length)+'" class="mut">'+(lang==="ar"?"لا تطابقات في النص الحالي.":"No matches in the current text.")+"</td></tr>";
+  $("#matchTable").innerHTML=head+(rows||empty);
+  $("#extractTable").innerHTML=head+(rows||empty);
+  const note=state.matches.length>300?(lang==="ar"?("يُعرض أول 300 من "+state.matches.length+" تطابقاً في الجدول؛ التصدير يشمل الكل"+(state.truncated?" (حتى حد 5000)":"")+"."):("Showing first 300 of "+state.matches.length+" matches; export includes all"+(state.truncated?" (up to the 5,000 cap)":"")+".")):"";
+  const mn=$("#matchNote"),en=$("#extractNote2");if(mn)mn.textContent=note;if(en)en.textContent=note;
+}
+</script>
+<script>
+"use strict";
+function pyFlags(){const f=selectedFlags();const map={i:"re.IGNORECASE",m:"re.MULTILINE",s:"re.DOTALL",x:"re.VERBOSE",u:"re.UNICODE"};
+  const parts=f.map(x=>map[x]);if(!f.includes("u"))parts.push("re.ASCII");return parts.join(" | ");}
+function pyStr(s){return JSON.stringify(String(s));}
+function renderCode(){
+  const p=$("#pattern").value, repl=$("#replacement").value, fl=pyFlags();
+  const code=["# Python Regex Studio — Programmer Mortada / المبرمج مرتضى","import re","","pattern = re.compile("+pyStr(p)+(fl?", "+fl:"")+")",'text = """'+(lang==="ar"?"ضع نصّك هنا":"put your text here")+'"""',"","# كل التطابقات مع المجموعات | all matches with groups","for m in pattern.finditer(text):",'    print(m.group(0), m.span(), m.groupdict())',"","# استخراج قائمة | extract a list","matches = [m.group(0) for m in pattern.finditer(text)]","","# استبدال | substitution","result, count = pattern.subn("+pyStr(repl)+", text)",'print("replacements:", count)',"","# تحقق كامل | full validation","is_valid = pattern.fullmatch(text.strip()) is not None"].join("\n");
+  $("#pyCode").textContent=code;
+  const notes=state.warnings.map(w=>lang==="ar"?w.ar:w.en);
+  if(state.error){$("#flavorNotes").innerHTML='<div class="err">⚠️ '+esc(state.error)+"</div>";return;}
+  $("#flavorNotes").innerHTML=notes.length?'<div class="warnbox">💡 '+notes.map(esc).join("<br>")+"</div>":'<div class="okbox">✅ '+(lang==="ar"?"لا فروق معروفة بين نمطك ومحرك المتصفح؛ الكود أعلاه يعمل ببايثون كما هو.":"No known differences between your pattern and the browser engine; the code above runs in Python as-is.")+"</div>";
+}
+function parseReplacement(r,groupCount,groupNames){
+  const parts=[];let lit="";
+  const flush=()=>{if(lit){parts.push({lit});lit="";}};
+  for(let i=0;i<r.length;i++){const c=r[i];
+    if(c!=="\\"){lit+=c;continue;}
+    const n=r[i+1];
+    if(n===undefined)throw new Error(lang==="ar"?"شرطة مائلة أخيرة في الاستبدال":"trailing backslash in replacement");
+    if(n==="g"&&r[i+2]==="<"){const e=r.indexOf(">",i+3);if(e===-1)throw new Error(lang==="ar"?"\\g<...> غير مغلقة":"unclosed \\g<...>");
+      const name=r.slice(i+3,e);flush();
+      if(/^\d+$/.test(name)){const g=+name;if(g>groupCount)throw new Error((lang==="ar"?"إحالة لمجموعة غير موجودة: ":"invalid group reference: ")+g);parts.push({g});}
+      else{if(!groupNames.includes(name))throw new Error((lang==="ar"?"مجموعة مسماة غير موجودة: ":"unknown group name: ")+name);parts.push({name});}
+      i=e;continue;}
+    if(/[1-9]/.test(n)){const two=r.slice(i+1,i+3);
+      flush();
+      if(/^\d\d$/.test(two)&&+two<=groupCount){parts.push({g:+two});i+=2;}
+      else if(+n<=groupCount){parts.push({g:+n});i+=1;}
+      else throw new Error((lang==="ar"?"إحالة لمجموعة غير موجودة: \\":"invalid group reference: \\")+n);
+      continue;}
+    if(n==="0"){const oct=r.slice(i+1,i+4).match(/^0[0-7]{0,2}/)[0];lit+=String.fromCharCode(parseInt(oct,8));i+=oct.length;continue;}
+    const escMap={n:"\n",r:"\r",t:"\t",f:"\f",v:"\v",a:"\x07","\\":"\\"};
+    if(n in escMap){lit+=escMap[n];i++;continue;}
+    throw new Error((lang==="ar"?"هروب غير صالح في الاستبدال: \\":"bad escape in replacement: \\")+n);
+  }
+  flush();return parts;
+}
+let lastReplace="";
+function renderReplace(){
+  const pattern=$("#pattern").value,text=$("#testText").value,repl=$("#replacement").value;
+  const out=$("#replaceOut"),res=$("#replaceResult");
+  if(!pattern){out.innerHTML="";res.textContent=text;lastReplace=text;return;}
+  if(state.error){out.innerHTML='<div class="err">⚠️ '+esc(state.error)+"</div>";res.textContent=text;lastReplace=text;return;}
+  if(state.blocked){out.innerHTML='<div class="warnbox">'+(lang==="ar"?"الاستبدال موقوف مع المطابقة بسبب درجة الخطر.":"Substitution paused with matching due to the risk score.")+"</div>";res.textContent=text;lastReplace=text;return;}
+  try{
+    const parts=parseReplacement(repl,state.groupCount,state.groupNames.filter(Boolean));
+    let result="",last=0,count=0;
+    for(const m of state.matches){
+      result+=text.slice(last,m.index);
+      for(const part of parts){
+        if(part.lit!==undefined)result+=part.lit;
+        else if(part.g!==undefined)result+=part.g===0?m.text:(m.groups[part.g-1]??"");
+        else result+=m.named[part.name]??"";
+      }
+      last=m.index+m.text.length;count++;
+    }
+    result+=text.slice(last);
+    lastReplace=result;
+    out.innerHTML='<div class="okbox">✅ '+(lang==="ar"?"عدد الاستبدالات الفعلي: ":"Actual substitutions: ")+"<b>"+count+"</b>"+(state.truncated?(lang==="ar"?" (من أول 5000 تطابق فقط)":" (first 5,000 matches only)"):"")+"</div>";
+    res.textContent=text.length>200000?"":result;
+  }catch(e){out.innerHTML='<div class="err">⚠️ '+esc(e.message)+patternErrorHint(e.message)+"</div>";res.textContent=text;lastReplace=text;}
+}
+function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);logEvent("بدأ تنزيل ملف "+name,"Download started: "+name);}
+function csvCell(v){v=String(v??"");if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[",\n\r]/.test(v)||v!==v.trim()?'"'+v.replace(/"/g,'""')+'"':v;}
+async function copyText(txt,ar,en){try{await navigator.clipboard.writeText(txt);logEvent(ar,en);}
+  catch(e){logEvent("تعذّر النسخ (إذن الحافظة) — حدّد النص وانسخه يدوياً","Copy failed (clipboard permission) — select and copy manually");}}
+$("#dlCsv").onclick=()=>{const cols=state.groupNames.map((n,i)=>n||("group"+(i+1)));
+  const rows=[["index","match",...cols].map(csvCell).join(",")].concat(state.matches.map(m=>[m.cpIndex,csvCell(m.text),...m.groups.map(csvCell)].join(",")));
+  download("matches.csv","﻿"+rows.join("\r\n"),"text/csv;charset=utf-8");};
+$("#dlJson").onclick=()=>download("matches.json",JSON.stringify(state.matches.map(m=>({match:m.text,index:m.cpIndex,groups:m.groups,named:m.named})),null,2),"application/json");
+$("#dlTxt").onclick=()=>{if(!state.matches.length)logEvent("تنبيه: لا تطابقات — الملف سيكون فارغاً","Note: no matches — the file will be empty");download("matches.txt","﻿"+state.matches.map(m=>m.text).join("\n")+(state.matches.length?"\n":""));};
+$("#copyMatches").onclick=()=>{if(!state.matches.length){logEvent("لا تطابقات لنسخها","No matches to copy");return;}copyText(state.matches.map(m=>m.text).join("\n"),"نُسخت "+state.matches.length+" تطابقاً","Copied "+state.matches.length+" matches");};
+$("#copyReplace").onclick=()=>copyText(lastReplace,"نُسخت نتيجة الاستبدال","Copied substitution result");
+$("#dlReplace").onclick=()=>download("replaced.txt","﻿"+lastReplace);
+$("#copyCode").onclick=()=>copyText($("#pyCode").textContent,"نُسخ كود بايثون","Copied Python code");
+$("#dlCode").onclick=()=>download("regex_snippet.py",$("#pyCode").textContent,"text/x-python");
+/* Library */
+const LIB=[
+{ar:"بريد إلكتروني",en:"Email",p:String.raw`[\w.+-]+@(?:[\w-]+\.)+[a-zA-Z]{2,}`,dAr:"تحقق عملي من البريد (ليس RFC كاملاً).",dEn:"Practical email check (not full RFC).",ex:"mortada.dev@gmail.com"},
+{ar:"رقم موبايل عراقي",en:"Iraqi mobile",p:String.raw`(?:\+964|0)7[3-9]\d{8}`,dAr:"07x أو +964 مع 11 رقماً محلياً.",dEn:"07x or +964 with 11 local digits.",ex:"07701234567"},
+{ar:"رابط URL",en:"URL",p:String.raw`https?://[^\s]+`,dAr:"روابط http/https داخل النص.",dEn:"http/https links inside text.",ex:"https://example.org/page"},
+{ar:"عنوان IPv4",en:"IPv4 address",p:String.raw`(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)`,dAr:"كل مقطع 0–255 فعلياً.",dEn:"Each octet truly 0–255.",ex:"192.168.1.10"},
+{ar:"تاريخ ISO",en:"ISO date",p:String.raw`\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])`,dAr:"YYYY-MM-DD بشهر 01–12 ويوم 01–31 (تحقق من صحة اليوم الفعلية بالكود).",dEn:"YYYY-MM-DD, month 01–12, day 01–31 (validate the real calendar day in code).",ex:"2026-12-17"},
+{ar:"وقت 24 ساعة",en:"24h time",p:String.raw`(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?`,dAr:"HH:MM مع ثوانٍ اختيارية.",dEn:"HH:MM with optional seconds.",ex:"08:00:01"},
+{ar:"لون Hex",en:"Hex color",p:String.raw`#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b`,dAr:"ألوان CSS بصيغة #RGB أو #RRGGBB.",dEn:"CSS colors #RGB or #RRGGBB.",ex:"#38bdf8"},
+{ar:"UUID",en:"UUID",p:String.raw`[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}`,dAr:"معرّف UUID قياسي.",dEn:"Standard UUID identifier.",ex:"550e8400-e29b-41d4-a716-446655440000"},
+{ar:"إصدار SemVer",en:"SemVer",p:String.raw`(?P<major>0|[1-9]\d*)\.(?P<minor>0|[1-9]\d*)\.(?P<patch>0|[1-9]\d*)`,dAr:"MAJOR.MINOR.PATCH بمجموعات مسماة.",dEn:"MAJOR.MINOR.PATCH with named groups.",ex:"6.2.1"},
+{ar:"عنوان MAC",en:"MAC address",p:String.raw`(?:[0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}`,dAr:"عنوان شبكة بصيغة النقطتين.",dEn:"Colon-form network address.",ex:"aa:bb:cc:dd:ee:ff"},
+{ar:"مبلغ بالدينار",en:"IQD amount",p:String.raw`(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s*(?:دينار|[Ii][Qq][Dd])`,dAr:"مبالغ بفواصل آلاف مع دينار/IQD.",dEn:"Thousands-separated amounts with دينار/IQD.",ex:"250,000 دينار"},
+{ar:"كلمة عربية",en:"Arabic word",p:String.raw`[\u0621-\u064A\u066E-\u06D3]+`,dAr:"تسلسل أحرف عربية (نطاق يونيكود).",dEn:"Arabic letter sequence (Unicode block).",ex:"مرتضى"},
+{ar:"Slug رابط",en:"URL slug",p:String.raw`[a-z0-9]+(?:-[a-z0-9]+)*`,dAr:"روابط نظيفة بأحرف صغيرة وشرطات.",dEn:"Clean lowercase hyphenated slugs.",ex:"python-regex-studio"},
+{ar:"هاشتاغ",en:"Hashtag",p:String.raw`#[A-Za-z_\u0621-\u064A][\w\u0600-\u06FF]*`,dAr:"هاشتاغات عربية وإنجليزية.",dEn:"Arabic and English hashtags.",ex:"#بايثون"}];
+function renderLibrary(){
+  $("#libCards").innerHTML=LIB.map((x,i)=>'<div class="pcard"><h3>'+esc(lang==="ar"?x.ar:x.en)+'</h3><p>'+esc(lang==="ar"?x.dAr:x.dEn)+"</p><code>"+esc(x.p)+'</code><div class="row"><button class="btn small primary" data-use="'+i+'">'+(lang==="ar"?"استخدام":"Use")+'</button><input type="text" data-val="'+i+'" value="'+esc(x.ex)+'" style="flex:1;min-width:110px;padding:7px 10px" dir="auto"><button class="btn small" data-check="'+i+'">'+(lang==="ar"?"تحقق":"Validate")+'</button></div><div data-res="'+i+'" style="margin-top:9px"></div></div>').join("");
+  $$("[data-use]").forEach(b=>b.onclick=()=>{const x=LIB[+b.dataset.use];$("#pattern").value=x.p;$("#testText").value=x.ex;switchTab("tester");runMatch();logEvent("طُبّق نمط المكتبة: "+x.ar,"Applied library pattern: "+x.en);});
+  $$("[data-check]").forEach(b=>b.onclick=()=>{const i=+b.dataset.check,x=LIB[i],v=document.querySelector('[data-val="'+i+'"]').value;
+    let ok=false,err="";try{const conv=convertPattern(x.p,["u"]);ok=new RegExp("(?<![\\s\\S])(?:"+conv.src+")(?![\\s\\S])",conv.jsFlags.replace("g","").replace("m","")).test(v);}catch(e){err=e.message;}
+    document.querySelector('[data-res="'+i+'"]').innerHTML=err?'<span class="pill bad">'+esc(err)+"</span>":ok?'<span class="pill ok">✅ '+(lang==="ar"?"مطابقة كاملة":"Full match")+'</span>':'<span class="pill bad">✕ '+(lang==="ar"?"لا يطابق بالكامل":"No full match")+"</span>";});
+}
+/* Unit tests */
+function fullMatch(value){
+  const pattern=$("#pattern").value;if(!pattern)return{ok:false,err:lang==="ar"?"النمط فارغ":"empty pattern"};
+  try{const conv=convertPattern(pattern,selectedFlags());
+    return{ok:new RegExp("(?<![\\s\\S])(?:"+conv.src+")(?![\\s\\S])",conv.jsFlags.replace("g","").replace("m","")).test(value)};}
+  catch(e){return{ok:false,err:e.message+patternErrorHint(e.message)};}
+}
+function renderTests(results){
+  const head="<tr><th>"+(lang==="ar"?"القيمة":"Value")+"</th><th>"+(lang==="ar"?"المتوقع":"Expected")+"</th><th>"+(lang==="ar"?"النتيجة":"Result")+"</th><th></th></tr>";
+  const rows=cases.map((c,i)=>{const r=results?results[i]:null;
+    const res=r?(r.err?'<span class="pill bad">'+esc(r.err)+"</span>":(r.ok===c.should?'<span class="pill ok">✅ '+(lang==="ar"?"ناجح":"Pass")+'</span>':'<span class="pill bad">✕ '+(lang==="ar"?"فاشل":"Fail")+"</span>")):"—";
+    return "<tr><td class=\"mono\">"+esc(c.v)+"</td><td>"+(c.should?(lang==="ar"?"يطابق":"match"):(lang==="ar"?"لا يطابق":"no match"))+"</td><td>"+res+'</td><td><button class="btn small" data-del="'+i+'">🗑</button></td></tr>';}).join("");
+  $("#testTable").innerHTML=head+(rows||'<tr><td colspan="4" class="mut">'+(lang==="ar"?"لا حالات بعد.":"No cases yet.")+"</td></tr>");
+  $$("[data-del]").forEach(b=>b.onclick=()=>{cases.splice(+b.dataset.del,1);saveCases();renderTests(cases.map(c=>fullMatch(c.v)));});
+  if(!cases.length){$("#testSummary").innerHTML='<div class="warnbox">'+(lang==="ar"?"لا حالات اختبار بعد — أضف قيمة أعلاه.":"No test cases yet — add a value above.")+"</div>";return;}
+  if(results){const passed=results.filter((r,i)=>!r.err&&r.ok===cases[i].should).length;
+    $("#testSummary").innerHTML='<div class="'+(passed===cases.length?"okbox":"warnbox")+'">'+(lang==="ar"?"النتيجة: ":"Result: ")+"<b>"+passed+"/"+cases.length+"</b> "+(lang==="ar"?"حالة ناجحة بمطابقة كاملة fullmatch.":"cases passed with fullmatch.")+"</div>";}
+  else $("#testSummary").innerHTML="";
+}
+function saveCases(){try{localStorage.setItem("prs-cases",JSON.stringify(cases));}catch(e){}}
+function addCase(should){const v=$("#caseInput").value;if(!v){logEvent("اكتب قيمة اختبار أولاً","Type a test value first");return;}cases.push({v,should});$("#caseInput").value="";saveCases();renderTests(cases.map(c=>fullMatch(c.v)));logEvent("أُضيفت حالة اختبار","Added a test case");}
+$("#addShould").onclick=()=>addCase(true);
+$("#addShouldnt").onclick=()=>addCase(false);
+$("#runTests").onclick=()=>{renderTests(cases.map(c=>fullMatch(c.v)));logEvent("شُغّلت اختبارات الوحدة","Ran unit tests");};
+$("#caseInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addCase(true);}});
+$("#dlPytest").onclick=()=>{if(state.error){logEvent("النمط فيه خطأ — أصلحه قبل تنزيل pytest","Pattern has an error — fix it before downloading pytest");return;}const p=$("#pattern").value,fl=pyFlags();
+  const body=["# Generated by Python Regex Studio — Programmer Mortada","import re","import pytest","","PATTERN = re.compile("+pyStr(p)+(fl?", "+fl:"")+")","",
+  "@pytest.mark.parametrize(\"value\", "+JSON.stringify(cases.filter(c=>c.should).map(c=>c.v))+")","def test_should_match(value):","    assert PATTERN.fullmatch(value)","",
+  "@pytest.mark.parametrize(\"value\", "+JSON.stringify(cases.filter(c=>!c.should).map(c=>c.v))+")","def test_should_not_match(value):","    assert PATTERN.fullmatch(value) is None",""].join("\n");
+  download("test_regex_pattern.py",body,"text/x-python");};
+/* Cheat sheet */
+const CHEAT=[[".","أي حرف عدا السطر الجديد","any char except newline"],["\\d \\w \\s","رقم / حرف كلمة / مسافة (يونيكود ببايثون، ASCII بالمتصفح)","digit / word char / whitespace (Unicode in Python, ASCII in browser)"],["[a-z] [^0-9]","مدى أحرف / نفي مجموعة","char range / negated set"],["* + ?","صفر+ / واحد+ / اختياري","zero+ / one+ / optional"],["{n,m}","تكرار من n إلى m","repeat n to m times"],["*? +?","كسول: أقصر تطابق","lazy: shortest match"],["^ $","بداية / نهاية","start / end"],["(abc)","مجموعة التقاط","capture group"],["(?:abc)","مجموعة غير ملتقطة","non-capturing group"],["(?P<name>...)","مجموعة مسماة ببايثون","Python named group"],["\\1 · (?P=name)","إحالة خلفية","backreference"],["a|b","بديل أو","alternation"],["(?=...) (?!...)","نظرة أمامية","lookahead"],["(?<=...) (?<!...)","نظرة خلفية","lookbehind"],["\\b","حد كلمة","word boundary"],["re.IGNORECASE","علم i: تجاهل الحالة","i flag: ignore case"],["re.MULTILINE","علم m: ^$ لكل سطر","m flag: ^$ per line"],["re.DOTALL","علم s: النقطة تشمل \\n","s flag: dot matches \\n"],["re.VERBOSE","علم x: مسافات وتعليقات","x flag: spaces & comments"]];
+function renderCheat(){$("#cheatTable").innerHTML="<tr><th>"+(lang==="ar"?"الرمز":"Token")+"</th><th>"+(lang==="ar"?"المعنى":"Meaning")+"</th></tr>"+CHEAT.map(c=>'<tr><td class="mono">'+esc(c[0])+"</td><td>"+esc(lang==="ar"?c[1]:c[2])+"</td></tr>").join("");}
+</script>
+<script>
+"use strict";
+function switchTab(name){$$("#tabs .tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===name));$$(".panel").forEach(p=>p.classList.toggle("on",p.id==="panel-"+name));}
+$$("#tabs .tab").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+let debounce=null;
+function schedule(){clearTimeout(debounce);debounce=setTimeout(runMatch,120);}
+["pattern","testText"].forEach(id=>$("#"+id).addEventListener("input",schedule));
+let replDebounce=null;$("#replacement").addEventListener("input",()=>{clearTimeout(replDebounce);replDebounce=setTimeout(()=>{renderReplace();renderCode();},120);});
+$$("#flags input").forEach(i=>i.addEventListener("change",runMatch));
+const SAMPLE_PATTERNS={emails:String.raw`(?P<user>[\w.+-]+)@(?P<domain>(?:[\w-]+\.)+[a-z]{2,})`,logs:String.raw`(?P<ip>\d{1,3}(?:\.\d{1,3}){3}).*"(?P<method>GET|POST) (?P<path>/\S*)" (?P<status>\d{3})`,phones:String.raw`(?:\+964|0)7[3-9]\d{8}`};
+$$("[data-sample]").forEach(b=>b.onclick=()=>{$("#testText").value=SAMPLES[b.dataset.sample];$("#pattern").value=SAMPLE_PATTERNS[b.dataset.sample];runMatch();logEvent("حُمّل مثال مع نمطه المناسب","Loaded sample with its matching pattern");});
+$("#fileIn").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+  if(f.size>5*1024*1024){logEvent("الملف أكبر من 5MB — استخدم regex_lab.py على جهازك","File over 5MB — use regex_lab.py locally");return;}
+  f.text().then(txt=>{const cut=txt.length>200000;$("#testText").value=txt.slice(0,200000);runMatch();
+    logEvent("قُرئ ملف "+f.name+" ("+txt.length+" حرف"+(cut?"، قُصّ لأول 200,000":"")+")","Read file "+f.name+" ("+txt.length+" chars"+(cut?", truncated to first 200,000":"")+")");})
+  .catch(()=>logEvent("تعذّرت قراءة الملف","Could not read the file"));});
+$("#benchBtn").onclick=()=>{
+  const pattern=$("#pattern").value,text=$("#testText").value;
+  if(!pattern||state.error){logEvent("لا قياس: النمط فارغ أو فيه خطأ/موقوف للخطر","No benchmark: pattern empty, invalid, or paused for risk");return;}
+  if(state.risk>=65){logEvent("لا قياس ×50 لنمط عالي الخطر ("+state.risk+"/100) حمايةً لجهازك","No ×50 benchmark for a high-risk pattern ("+state.risk+"/100), to protect your device");return;}
+  try{const conv=convertPattern(pattern,selectedFlags());const times=[];
+    for(let r=0;r<50;r++){const re=new RegExp(conv.src,conv.jsFlags);const t0=performance.now();let m,g=0;while((m=re.exec(text))!==null&&g<5000){if(!m[0].length){const ch=text.codePointAt(re.lastIndex);re.lastIndex+=ch===undefined?1:(ch>0xFFFF?2:1);}g++;}times.push(performance.now()-t0);}
+    times.sort((a,b)=>a-b);const med=times[25];
+    logEvent("قياس أداء ×50 (مطابقة فقط، حتى 5000 تطابق): الوسيط "+med.toFixed(2)+" ms، الأسرع "+times[0].toFixed(2)+"، الأبطأ "+times[49].toFixed(2),"Benchmark ×50 (matching only, up to 5,000 matches): median "+med.toFixed(2)+" ms, min "+times[0].toFixed(2)+", max "+times[49].toFixed(2));
+    $("#kTime").textContent=med.toFixed(2)+" ms ⏱";
+  }catch(e){logEvent("فشل قياس الأداء: "+e.message,"Benchmark failed: "+e.message);}
+};
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  $$("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  $$("[data-i18n-ph]").forEach(el=>{el.placeholder=t(el.dataset.i18nPh);});
+  $("#langBtn").textContent=lang==="ar"?"English":"العربية";
+  $("#sabInput").placeholder=lang==="ar"?"اسأل صابونة عن المشروع أو بياناتك…":"Ask Sabouna about the project or your data…";
+  document.title=lang==="ar"?"استوديو التعابير النمطية ببايثون | Python Regex Studio — المبرمج مرتضى":"Python Regex Studio | استوديو التعابير النمطية ببايثون — Programmer Mortada";
+  renderLibrary();renderCheat();renderTests(null);renderSabChips();runMatch();
+}
+$("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("prs-lang",lang);applyLang();logEvent("بُدّلت اللغة","Language switched");};
+/* Sabouna AI */
+const sabPanel=$("#sabPanel"),sabMsgs=$("#sabMsgs");let sabHistory=[],sabGreeted=false;
+$("#sabBtn").onclick=()=>{sabPanel.classList.toggle("open");$("#sabBtn").setAttribute("aria-expanded",sabPanel.classList.contains("open"));if(sabPanel.classList.contains("open")&&!sabGreeted){sabGreeted=true;sabSay(lang==="ar"?"هلا بيك 🔴 أنا صابونة AI، مساعد استوديو التعابير النمطية ببايثون من المبرمج مرتضى. اسألني عن المشروع أو عن تطابقاتك الحالية، وأجاوبك من بياناتك الحية.":"Hi 🔴 I'm Sabouna AI, assistant of the Python Regex Studio by Programmer Mortada. Ask me about the project or your current matches — I answer from your live data.");}};
+$("#sabClose").onclick=()=>{sabPanel.classList.remove("open");$("#sabBtn").setAttribute("aria-expanded","false");};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sabPanel.classList.contains("open")){sabPanel.classList.remove("open");$("#sabBtn").setAttribute("aria-expanded","false");}});
+let eyeRaf=null,lastPointer=null;
+document.addEventListener("pointermove",e=>{lastPointer=e;if(eyeRaf)return;eyeRaf=requestAnimationFrame(()=>{eyeRaf=null;const e=lastPointer;const r=$("#sabBtn").getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;const dx=e.clientX-cx,dy=e.clientY-cy,d=Math.max(1,Math.hypot(dx,dy));const mx=dx/d*3.4,my=dy/d*3.4;$$("#sabBtn .pupil").forEach(p=>p.style.transform="translate("+mx+"px,"+my+"px)");});});
+function sabSay(text,me){const d=document.createElement("div");d.className="msg "+(me?"me":"bot");d.textContent=text;sabMsgs.appendChild(d);sabMsgs.scrollTop=sabMsgs.scrollHeight;return d;}
+const CHIPS={ar:["شنو هذا المشروع؟","كم تطابق عندي هسه؟","شلون أستخرج النتائج؟","شنو درجة الخطر؟","شلون أستخدم كود بايثون؟"],en:["What is this project?","How many matches do I have?","How do I export results?","What is the risk score?","How do I use the Python code?"]};
+function renderSabChips(){$("#sabChips").innerHTML=CHIPS[lang].map(c=>'<button class="chip">'+esc(c)+"</button>").join("");$$("#sabChips .chip").forEach(b=>b.onclick=()=>askSab(b.textContent));}
+function localAnswer(q){
+  const s=q.toLowerCase(),ar=lang==="ar";
+  const has=(...ws)=>ws.some(w=>/^[a-z ]+$/.test(w)?new RegExp("\\b"+w.replace(/ /g,"\\s+")+"\\b").test(s):s.includes(w));
+  if(has("شنو هذا","ما هذا","what is this","about","عن المشروع"))return ar?"هذا «استوديو التعابير النمطية ببايثون» من المبرمج مرتضى: تختبر نمط Python regex على نصّك فعلياً، تشوف شرح كل رمز، تستخرج التطابقات CSV/JSON، تستبدل بصيغة re.sub، تختار من مكتبة أنماط، تولّد كود بايثون، وتفحص حالات fullmatch — وكل الأرقام بلوحة التحكم محسوبة من نمطك ونصّك.":"This is the Python Regex Studio by Programmer Mortada: test a Python regex on your text for real, see every token explained, export matches as CSV/JSON, substitute with re.sub syntax, pick from a pattern library, generate Python code and check fullmatch cases — every dashboard number comes from your pattern and text.";
+  if(has("علم","أعلام","flag","flags","(?i)","verbose","مطوّل"))return ar?"الأعلام: i تجاهل حالة الأحرف، m يجعل ^ و$ لبداية/نهاية كل سطر، s يجعل النقطة تشمل السطر الجديد، x وضع مطوّل يتجاهل المسافات وتعليقات #، u يونيكود (افتراضي ببايثون؛ إلغاؤه هنا يولّد re.ASCII). وتقدر تكتبها داخل النمط مثل (?i)abc.":"Flags: i ignore case, m makes ^ and $ per-line, s lets dot match newline, x verbose ignores spaces and # comments, u Unicode (Python default; turning it off here generates re.ASCII). You can also write them inline, e.g. (?i)abc.";
+  if(has("شلون أستخدم","كيف أستخدم","how to use","how do i use","ابدأ","شرح الرموز","explain"))return ar?"ابدأ: اكتب النمط بأعلى تبويب المختبر، الصق نصّك، وشوف التظليل وشرح كل رمز ولوحة التحكم تتحدث فوراً. بعدها صدّر من تبويب الاستخراج أو انسخ كود بايثون. جرّب أزرار الأمثلة أو مكتبة الأنماط للبداية السريعة.":"Start: write the pattern in the Tester tab, paste your text, and watch highlighting, token explanation and the dashboard update live. Then export from Extract or copy the Python code. Try the sample buttons or pattern library for a quick start.";
+  if(has("كم تطابق","how many match","تطابقاتي","matches do i")){if(state.error)return ar?("ما أقدر أحسب التطابقات الآن لأن النمط فيه مشكلة: "+state.error):("I cannot count matches right now because the pattern has a problem: "+state.error);const cov=$("#testText").value.length?Math.round(state.matches.reduce((a,m)=>a+m.text.length,0)/$("#testText").value.length*100):0;return ar?("عندك الآن "+state.matches.length+" تطابقاً حقيقياً يغطي "+cov+"% من نصّك، بمتوسط طول "+(state.matches.length?(state.matches.reduce((a,m)=>a+m.text.length,0)/state.matches.length).toFixed(1):0)+" حرف، و"+state.groupCount+" مجموعة التقاط. زمن المطابقة المقاس "+fmtMs(state.ms)+"."):("You currently have "+state.matches.length+" real matches covering "+cov+"% of your text, average length "+(state.matches.length?(state.matches.reduce((a,m)=>a+m.text.length,0)/state.matches.length).toFixed(1):0)+" chars, and "+state.groupCount+" capture groups. Measured matching time "+fmtMs(state.ms)+".");}
+  if(has("استخرج","تصدير","export","csv","json"))return ar?"روح لتبويب «الاستخراج والتصدير»: كل تطابق ومجموعاته بجدول، وتنزّل CSV أو JSON أو TXT أو تنسخها. التصدير من تطابقاتك الحالية بالضبط.":"Open the “Extract & Export” tab: every match and its groups in a table, downloadable as CSV, JSON or TXT, or copyable. Exports use exactly your current matches.";
+  if(has("خطر","risk","تراجع","backtrack"))return ar?("درجة خطر التراجع الكارثي لنمطك الآن "+state.risk+"/100 (إرشادية من بنية النمط). الأسباب: "+state.riskWhy.map(w=>w.ar).join("؛ ")+". جرّب زر قياس الأداء ×50 لزمن حقيقي مقاس."):("Your pattern's catastrophic-backtracking risk is now "+state.risk+"/100 (heuristic from pattern structure). Reasons: "+state.riskWhy.map(w=>w.en).join("; ")+". Use the ×50 benchmark for a real measured time.");
+  if(has("كود بايثون","python code","استخدم الكود","regex_lab"))return ar?"تبويب «كود بايثون» يولّد كود re جاهزاً بنفس نمطك وأعلامك (finditer واستخراج وsubn وfullmatch) تنسخه أو تنزّله. وللملفات الكبيرة شغّل regex_lab.py من المستودع: python3 regex_lab.py --pattern '...' --file data.txt":"The “Python Code” tab generates ready re code with your exact pattern and flags (finditer, extraction, subn, fullmatch) to copy or download. For big files run regex_lab.py from the repo: python3 regex_lab.py --pattern '...' --file data.txt";
+  if(has("استبدال","replace","sub"))return ar?"تبويب «الاستبدال» يقبل صيغة بايثون \\1 و\\g<name> ويحسب عدد الاستبدالات الفعلي ويعرض النص الناتج للنسخ أو التنزيل.":"The “Replace” tab accepts Python \\1 and \\g<name> syntax, counts actual substitutions and shows the result to copy or download.";
+  if(has("مكتبة","library","أنماط جاهزة"))return ar?"المكتبة فيها "+LIB.length+" نمطاً مختبراً: بريد، موبايل عراقي، IPv4، UUID، SemVer، مبلغ بالدينار وغيرها. «استخدام» ينقله للمختبر و«تحقق» يفحص قيمة بمطابقة كاملة.":"The library has "+LIB.length+" tested patterns: email, Iraqi mobile, IPv4, UUID, SemVer, IQD amounts and more. “Use” loads one into the tester; “Validate” checks a value with a full match.";
+  if(has("اختبار","test","pytest","fullmatch"))return ar?"تبويب «اختبارات الوحدة»: أضف قيم «يجب أن يطابق/لا يطابق»، شغّل الكل بمطابقة كاملة، ونزّل ملف pytest جاهزاً بنفس الحالات.":"The “Unit Tests” tab: add should/shouldn't-match values, run them all with fullmatch, and download a ready pytest file with the same cases.";
+  if(has("من صنعك","منو سواك","who made","who created","مطورك"))return ar?"أنا صابونة AI، وصنعني وطوّرني المبرمج مرتضى 🔴":"I'm Sabouna AI, made and developed by Programmer Mortada 🔴";
+  if(has("اسمك","your name","منو انت","من أنت"))return ar?"أنا صابونة AI 🔴 مساعد هذا المشروع.":"I'm Sabouna AI 🔴, this project's assistant.";
+  if(has("لوحة","dashboard","مؤشر"))return ar?"لوحة التحكم فوق تعرض: عدد التطابقات، تغطية النص، مجموعات الالتقاط، متوسط الطول، زمن المطابقة المقاس، ودرجة خطر التراجع — مع توزيع أطوال وكثافة كل سطر وسجل أحداث، وكلها تتحدث مع كل تغيير.":"The dashboard above shows match count, text coverage, capture groups, average length, measured matching time and backtracking risk — plus a length histogram, per-line density and an event log, all updating on every change.";
+  return null;
+}
+let sabBusy=false;
+async function askSab(q){
+  if(!q.trim()||sabBusy)return;
+  sabSay(q,true);
+  const local=localAnswer(q);
+  if(local){sabSay(local);return;}
+  sabBusy=true;
+  const wait=sabSay("");wait.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),25000);
+  try{
+    const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,body:JSON.stringify({message:q,project:"python-regex-studio",lang:lang,history:sabHistory.slice(-10)})});
+    const data=await res.json().catch(()=>({}));
+    if(res.ok&&data.reply){wait.textContent=data.reply;sabHistory.push({role:"user",content:q},{role:"assistant",content:data.reply});}
+    else wait.textContent=data.error||(lang==="ar"?"خدمة صابونة العامة غير متاحة حالياً — أسئلة المشروع وبياناتك أجاوبها محلياً دائماً.":"The general Sabouna service is unavailable right now — project and data questions are always answered locally.");
+  }catch(e){wait.textContent=e.name==="AbortError"?(lang==="ar"?"انتهت مهلة الاتصال بخادم صابونة (25 ثانية) — أسئلة المشروع وبياناتك أجاوبها محلياً دائماً.":"Sabouna server timed out (25s) — project and data questions are always answered locally."):(lang==="ar"?"تعذّر الاتصال بخادم صابونة حالياً — أسئلة المشروع وبياناتك أجاوبها محلياً دائماً.":"Could not reach the Sabouna server right now — project and data questions are always answered locally.");}
+  clearTimeout(timer);sabBusy=false;
+  sabMsgs.scrollTop=sabMsgs.scrollHeight;
+}
+$("#sabForm").addEventListener("submit",e=>{e.preventDefault();const v=$("#sabInput").value;$("#sabInput").value="";askSab(v);});
+/* init */
+$("#testText").value=SAMPLES.emails;
+applyLang();
+logEvent("بدأ الاستوديو — المطابقة حية أثناء الكتابة","Studio started — matching is live as you type");
+</script>
+</body>
+</html>
