@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Python Regex Studio CLI — Programmer Mortada / المبرمج مرتضى.
+"""Python Regex Studio CLI — Developer Mortada / المطور مرتضى.
 
 Real regex work with the standard library only:
   find / extract matches (with groups) from text or a file,
@@ -69,7 +69,7 @@ def find_matches(rx, text):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Python Regex Studio CLI — Programmer Mortada")
+    ap = argparse.ArgumentParser(description="Python Regex Studio CLI — Developer Mortada")
     ap.add_argument("--pattern", help="Python regex pattern")
     ap.add_argument("--flags", default="", help="flags from i,m,s,x,u,a (e.g. im)")
     ap.add_argument("--text", help="text to search")

@@ -74,5 +74,5 @@ Exit codes: 0 = ok / all checks passed, 1 = a validation or test failed, 2 = usa
 Browser matching runs on the browser engine after converting Python-specific syntax; subtle differences remain possible (e.g. `\d` with Arabic-Indic digits, atomic groups in Python 3.11+). Always verify the final pattern with `regex_lab.py` locally before production. The risk score is a structural heuristic, not a measurement.
 
 ---
-**المبرمج مرتضى · Programmer Mortada** — مشروع من البرنامج اليومي للمشاريع الحقيقية.
-A real daily-program project by **Programmer Mortada · المبرمج مرتضى**.
+**المطور مرتضى · Developer Mortada** — مشروع من البرنامج اليومي للمشاريع الحقيقية.
+A real daily-program project by **Developer Mortada · المطور مرتضى**.
