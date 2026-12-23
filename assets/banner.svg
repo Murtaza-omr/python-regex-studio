@@ -5,5 +5,5 @@
 <g font-family="monospace" font-size="30" fill="#38bdf8" opacity=".5"><text x="70" y="80">(?P&lt;name&gt;\w+)</text><text x="950" y="320">.*?</text><text x="1010" y="90">[a-z]{2,}</text><text x="90" y="300">\d{4}-\d{2}</text></g>
 <circle cx="640" cy="118" r="52" fill="none" stroke="#38bdf8" stroke-width="13"/><line x1="678" y1="156" x2="722" y2="200" stroke="#ffd43b" stroke-width="17" stroke-linecap="round"/><text x="640" y="140" text-anchor="middle" font-size="46" font-weight="bold" fill="#ffd43b" font-family="monospace">.*</text>
 <text x="640" y="262" text-anchor="middle" font-size="58" font-weight="bold" fill="url(#t)" font-family="Arial,sans-serif">Python Regex Studio</text>
-<text x="640" y="312" text-anchor="middle" font-size="30" fill="#cbd5e1" font-family="Arial,sans-serif">استوديو التعابير النمطية ببايثون · المبرمج مرتضى · Programmer Mortada</text>
+<text x="640" y="312" text-anchor="middle" font-size="30" fill="#cbd5e1" font-family="Arial,sans-serif">استوديو التعابير النمطية ببايثون · المطور مرتضى · Developer Mortada</text>
 </svg>
